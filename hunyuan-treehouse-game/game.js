@@ -1,8 +1,20 @@
 import * as THREE from 'three';
-import { GLTFLoader } from '/vendor/loaders/GLTFLoader.js';
-import { clone as cloneSkeleton } from '/vendor/utils/SkeletonUtils.js';
+import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
+import { clone as cloneSkeleton } from './vendor/utils/SkeletonUtils.js';
+import { environmentForLevel } from './environments.js';
 
 const $ = id => document.getElementById(id);
+const GAME_BASE = new URL('./', import.meta.url);
+const gameAsset = path => new URL(path, GAME_BASE).href;
+const gameParams = new URLSearchParams(location.search);
+const embeddedMode = gameParams.get('embedded') === '1';
+const curriculumLevelId = gameParams.get('curriculumLevel');
+
+function notifyParent(type, details = {}) {
+  if (!embeddedMode || window.parent === window) return;
+  window.parent.postMessage({ channel: 'nookplay-3d', type, ...details, levelId: curriculumLevelId || details.levelId }, location.origin);
+}
+
 const canvas   = $('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -55,11 +67,11 @@ async function loadAssets() {
   let done = 0;
   await Promise.all([
     ...keys.map(async k => {
-      try { loaded[k] = (await loader.loadAsync('/models/' + ASSETS[k] + '.glb')).scene; } catch(e) {}
+      try { loaded[k] = (await loader.loadAsync(gameAsset('models/' + ASSETS[k] + '.glb'))).scene; } catch(e) {}
       $('loading-text').textContent = 'Loading... ' + (++done) + '/' + total;
     }),
     (async () => {
-      try { characterGltf = await loader.loadAsync('/public/Character_Rigged_PBR.glb'); loaded.character = characterGltf.scene; } catch(e) {}
+      try { characterGltf = await loader.loadAsync(gameAsset('public/Character_Rigged_PBR.glb')); loaded.character = characterGltf.scene; } catch(e) {}
       $('loading-text').textContent = 'Loading... ' + (++done) + '/' + total;
     })(),
   ]);
@@ -100,20 +112,22 @@ function ring(plats) {
   }
 }
 
+let activeEnvironmentPalette = null;
+
 function water(col) {
   place('grass', 0, -1.9, 0, {w:38});
   const pool = place('water', 0, -3.1, 0, {w:160});
   if (pool) pool.traverse(o => {
     if (!o.isMesh) return;
     o.material = o.material.clone();
-    if (o.material.color) o.material.color.setHex(col);
+    if (o.material.color) o.material.color.setHex(activeEnvironmentPalette?.water ?? col);
     if (o.material.emissive) o.material.emissive.setHex(0x081a1a);
   });
 }
 
 /* ================================================================
-   14 WORLD UNIK — satu per grade
-   Setiap world: sky, water, platforms, missionSpots, build()
+   14 HAND-AUTHORED WORLDS
+   Each lesson rotates through a curated layout for its age band.
    ================================================================ */
 
 const WORLDS = {
@@ -251,7 +265,7 @@ const WORLDS = {
     ],
     spots: [
       {x:-4, y:3.8, z:0,  label:'Gubuk Kiri',  color:0xf6b93b},
-      {x:4,  y:3.8, z:0,  label:'Gubuk Kanan', color:0e74c3c},
+      {x:4,  y:3.8, z:0,  label:'Gubuk Kanan', color:0xe74c3c},
       {x:0,  y:6.8, z:-2, label:'Menara Tengah',color:0x2980b9},
       {x:-6, y:1.8, z:-5, label:'Dermaga Kiri',color:0x27ae60},
       {x:6,  y:1.8, z:-5, label:'Dermaga Kanan',color:0x8e44ad},
@@ -727,7 +741,7 @@ const WORLDS = {
       place('sign',        3,   0,    -4, {h:2.2});
       // Banyak lantern = bintang buatan
       for (let i=0;i<20;i++) {
-        const a=(i/20)*Math.PI*2, r=4+Math.random()*4;
+        const a=(i/20)*Math.PI*2, r=4+(i%4)*0.55;
         place('lantern', Math.cos(a)*r, 15+Math.sin(i)*1.5, Math.sin(a)*r, {h:0.4});
       }
       for (let i=0;i<10;i++) { const a=i*0.63,r=6; place('vine', Math.cos(a)*r, 14.8, Math.sin(a)*r, {h:1.5, ry:a}); }
@@ -787,7 +801,7 @@ const WORLDS = {
       place('sign',       -2,   0,    -4, {h:2.2});
       // Banyak lantern futuristik
       for (let i=0;i<22;i++) {
-        const a=(i/22)*Math.PI*2, r=5+Math.random()*3;
+        const a=(i/22)*Math.PI*2, r=5+(i%5)*0.45;
         place('lantern', Math.cos(a)*r, 14+Math.sin(i)*2, Math.sin(a)*r, {h:0.5});
       }
       for (let i=0;i<14;i++) { const a=i*0.45,r=6.5; place('vine', Math.cos(a)*r, 13.8, Math.sin(a)*r, {h:1.6, ry:a}); }
@@ -802,10 +816,13 @@ let currentWorldKey  = '';
 let currentPlatforms = [];
 let currentSpots     = [];
 
-function rebuildWorld(grade) {
-  const tmpl = WORLDS[grade] || WORLDS['SD 1'];
-  if (currentWorldKey === grade) return; // already this world
-  currentWorldKey = grade;
+function rebuildWorld(level) {
+  const grade = level?.grade || 'SD 1';
+  const environment = environmentForLevel(level || { grade });
+  const tmpl = WORLDS[environment.worldKey] || WORLDS[grade] || WORLDS['SD 1'];
+  const environmentKey = `${level?.id || grade}:${environment.worldKey}:${environment.palette.id}`;
+  if (currentWorldKey === environmentKey) return;
+  currentWorldKey = environmentKey;
 
   // Remove all except player
   const rm = [];
@@ -814,13 +831,17 @@ function rebuildWorld(grade) {
   missionBeacon = null;
 
   currentPlatforms = tmpl.platforms;
-  currentSpots     = tmpl.spots;
+  currentSpots = tmpl.spots.map((spot, index) => ({
+    ...spot,
+    label: environment.stationLabels[index % environment.stationLabels.length],
+    color: environment.palette.accent,
+  }));
 
-  scene.background.setHex(tmpl.sky);
-  scene.fog.color.setHex(tmpl.sky);
+  scene.background.setHex(environment.palette.sky);
+  scene.fog.color.setHex(environment.palette.sky);
 
   // Adjust hemisphere for dark worlds
-  if (tmpl.sky < 0x444444) {
+  if (environment.palette.sky < 0x444444) {
     hemi.color.setHex(0x223344);
     hemi.groundColor.setHex(0x111122);
     sun.intensity = 0.5;
@@ -830,7 +851,9 @@ function rebuildWorld(grade) {
     sun.intensity = 1.9;
   }
 
+  activeEnvironmentPalette = environment.palette;
   tmpl.build(tmpl.platforms);
+  activeEnvironmentPalette = null;
 
   const gp = tmpl.platforms.find(p => p.y === 0) || tmpl.platforms[0];
   player.position.set(gp.x + 1.5, gp.y + 0.1, gp.z + 1.5);
@@ -846,8 +869,13 @@ const doneLevels = new Set();
 
 async function fetchLevels() {
   try {
-    const d = await fetch('/api/levels?size=1400').then(r => r.json());
+    const d = await fetch(gameAsset('levels.json')).then(r => r.json());
     allLevels = d.levels || [];
+    const requestedId = new URLSearchParams(location.search).get('level');
+    if (requestedId) {
+      const requestedIndex = allLevels.findIndex(level => level.id === requestedId);
+      if (requestedIndex >= 0) currentIdx = requestedIndex;
+    }
   } catch(e) { allLevels = []; }
 }
 
@@ -951,7 +979,7 @@ function rebuildClickTargets() {
 }
 
 const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
-let yaw = -0.5, pitch = 0.28, dist = 8, dragging = false, lastX = 0, lastY = 0;
+let yaw = 0.7, pitch = 0.42, dist = 22, dragging = false, lastX = 0, lastY = 0;
 let pointerStart = null, moveTarget = null;
 
 canvas.addEventListener('pointerdown', e => {
@@ -1082,12 +1110,14 @@ function showMissionBrief(lv, spot) {
 /* ---- Quiz ---- */
 const quiz = $('quiz');
 let quizAnswered = false;
+let quizCorrect = false;
 
 const FAKES = ['Membaca cepat saja','Mengabaikan konteks','Menyalin tanpa memahami',
                'Bertanya tanpa mencoba','Mengandalkan hafalan','Melewati instruksi'];
 
 function showChallenge(lv) {
   quizAnswered = false;
+  quizCorrect = false;
   $('quiz-strand').textContent = (lv.subject || lv.grade) + ' - Level ' + lv.level;
   $('quiz-word').textContent   = lv.question || ('Topik: ' + lv.topic);
 
@@ -1117,6 +1147,7 @@ function showChallenge(lv) {
         else if (c === b) c.classList.add('wrong');
       });
       if (opt.correct) {
+        quizCorrect = true;
         stars += 20; levelsDone++; doneLevels.add(lv.id); updateHUD();
         $('quiz-result').textContent = 'Benar! +20 bintang. ' + (lv.discussion || '');
         beep(880, 0.16);
@@ -1132,11 +1163,21 @@ function showChallenge(lv) {
   beep(700, 0.1);
 }
 
-$('quiz-close').onclick = () => quiz.classList.add('hidden');
 $('quiz-next').onclick  = () => {
   if (!quizAnswered) { $('quiz-result').textContent = 'Pilih jawaban dulu!'; return; }
+  if (embeddedMode) {
+    notifyParent('level-complete', { levelId: currentLevel()?.id, correct: quizCorrect });
+    return;
+  }
   quiz.classList.add('hidden');
   advanceLevel();
+};
+$('quiz-close').onclick = () => {
+  if (embeddedMode) {
+    notifyParent('level-exit', { levelId: currentLevel()?.id });
+    return;
+  }
+  quiz.classList.add('hidden');
 };
 
 /* ---- Level progression ---- */
@@ -1149,8 +1190,7 @@ function advanceLevel() {
 function activateCurrentLevel() {
   const lv = currentLevel();
   if (!lv) return;
-  // Rebuild world jika grade beda
-  if (lv.grade !== currentWorldKey) rebuildWorld(lv.grade);
+  rebuildWorld(lv);
   const spot = spotForLevel(currentIdx);
   createBeacon(spot);
   updateHUD();
@@ -1177,6 +1217,10 @@ function openPanel(title, html) {
 $('panel-close').onclick = () => panel.classList.add('hidden');
 
 $('menu-btn').onclick = () => {
+  if (embeddedMode) {
+    notifyParent('level-exit', { levelId: currentLevel()?.id });
+    return;
+  }
   initAudio();
   const lv = currentLevel() || {};
   openPanel('Treehouse Quest',
@@ -1214,15 +1258,15 @@ const GRADE_ORDER = ['TK A','TK B','SD 1','SD 2','SD 3','SD 4','SD 5','SD 6',
 async function openLevelSelector() {
   initAudio();
   openPanel('Pilih Grade', '<p style="color:#888;font-size:12px">Loading...</p>');
-  const d = await fetch('/api/levels?size=1400').then(r => r.json());
 
   const html = GRADE_ORDER.map(g => {
     const tmpl = WORLDS[g];
     if (!tmpl) return '';
     const col = '#' + (tmpl.sky).toString(16).padStart(6,'0');
     const textCol = tmpl.sky < 0x444444 ? '#fff' : '#123b3a';
-    const total = d.levels.filter(l => l.grade === g).length;
-    const done  = d.levels.filter(l => l.grade === g && doneLevels.has(l.id)).length;
+    const gradeLevels = allLevels.filter(l => l.grade === g);
+    const total = gradeLevels.length;
+    const done  = gradeLevels.filter(l => doneLevels.has(l.id)).length;
     return '<button data-g="' + g + '" style="margin:3px;padding:8px 14px;border-radius:9px;border:none;background:' + col + ';color:' + textCol + ';cursor:pointer;font-weight:800;font-size:13px;display:inline-block">' +
       g + '<br><small style="font-weight:600;opacity:.75">' + done + '/' + total + '</small></button>';
   }).join('');
@@ -1233,25 +1277,17 @@ async function openLevelSelector() {
     b.onclick = async () => {
       const g = b.dataset.g;
 
-      // !! Rebuild world unik untuk grade ini
-      currentWorldKey = ''; // force rebuild
-      rebuildWorld(g);
-
       // Lompat ke level pertama grade ini
       const firstIdx = allLevels.findIndex(l => l.grade === g);
       if (firstIdx >= 0) {
         currentIdx = firstIdx;
-        const lv   = currentLevel();
-        const spot = spotForLevel(currentIdx);
-        createBeacon(spot);
-        updateHUD();
-        showMissionBrief(lv, spot);
+        activateCurrentLevel();
       }
 
       // Tampilkan list level
-      const sub = await fetch('/api/levels?grade=' + encodeURIComponent(g) + '&size=200').then(r => r.json());
+      const subLevels = allLevels.filter(l => l.grade === g);
       $('panel-title').textContent = g + ' - Pilih Level';
-      const rows = sub.levels.map(l =>
+      const rows = subLevels.map(l =>
         '<div data-id="' + l.id + '" style="padding:7px 4px;border-bottom:1px solid #eee;cursor:pointer;display:flex;justify-content:space-between">' +
         '<div><b style="color:#2b9a9a">' + l.id + '</b> <span style="font-size:13px">' + l.topic + '</span>' +
         '<br><small style="color:#999">' + l.subject + ' - ' + (l.difficulty||'--') + '</small></div>' +
@@ -1265,11 +1301,6 @@ async function openLevelSelector() {
         row.onclick = () => {
           const idx = allLevels.findIndex(x => x.id === row.dataset.id);
           if (idx >= 0) {
-            const lv2 = allLevels[idx];
-            if (lv2.grade !== currentWorldKey) {
-              currentWorldKey = '';
-              rebuildWorld(lv2.grade);
-            }
             currentIdx = idx;
             activateCurrentLevel();
             panel.classList.add('hidden');
@@ -1285,6 +1316,11 @@ const lvlBtn = document.createElement('button');
 lvlBtn.textContent = 'Level';
 lvlBtn.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:5;padding:8px 14px;border-radius:10px;border:none;background:#123b3a;color:#fff;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;box-shadow:0 4px 12px #0004';
 document.body.appendChild(lvlBtn);
+if (embeddedMode) {
+  lvlBtn.hidden = true;
+  $('menu-btn').setAttribute('aria-label', 'Kembali ke Belajar');
+  $('quiz-next').textContent = 'Kembali ke Materi ▶';
+}
 lvlBtn.onclick = openLevelSelector;
 
 /* ---- View buttons ---- */
@@ -1347,7 +1383,7 @@ function animate() {
     mission:'Dekati cahaya untuk mulai!', question:'Berapa 2+3?',
     answer:'5', discussion:'2+3=5.', difficulty:'Mudah',
   }];
-  rebuildWorld(allLevels[0].grade);
+  rebuildWorld(allLevels[0]);
   buildPlayer();
   activateCurrentLevel();
   updateHUD();

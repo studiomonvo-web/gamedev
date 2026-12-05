@@ -62,18 +62,18 @@ const MISSION_VERBS = [
   'hadapi boss challenge gabungan',
 ] as const;
 
-/** Each mission beat is played on one of three real 3D minigames. */
+/** Each lesson beat rotates through distinct 2D mechanics instead of repeating a tiny set. */
 const MISSION_GAMES: string[][] = [
-  ['matchpair', 'beecount', 'coincar'],
-  ['shape', 'snake', 'matchpair'],
-  ['lightsout', 'memory', 'slot'],
-  ['pool', 'minigolf', 'pinball'],
-  ['beecount', 'coincar', 'snake'],
-  ['orbit', 'grav', 'fly'],
-  ['matchpair', 'memory', 'pianomemory'],
-  ['chase', 'runner', 'runner3'],
-  ['lightsout', 'knife', 'pinball'],
-  ['tank', 'zombie', 'spacefighter'],
+  ['matchpair', 'beecount', 'coincar', 'shuffle', 'handgrab', 'pocketballs'],
+  ['shape', 'memory', 'timbangan', 'urutangka', 'shuffle', 'unicorn'],
+  ['lightsout', 'memory', 'slot', 'pianomemory', 'matchpair', 'pinball'],
+  ['pool', 'minigolf', 'pinball', 'pocketballs', 'curling', 'diamondpong'],
+  ['beecount', 'coincar', 'shuffle', 'timbangan', 'urutangka', 'runner'],
+  ['orbit', 'grav', 'fly', 'spacefighter', 'planebattle', 'f1'],
+  ['matchpair', 'memory', 'pianomemory', 'shape', 'timer', 'unicorn'],
+  ['chase', 'runner', 'runner3', 'cartrack', 'f1', 'skating'],
+  ['lightsout', 'knife', 'pinball', 'aliranlistrik', 'timbangan', 'beecount'],
+  ['tank', 'zombie', 'spacefighter', 'paint', 'alien', 'planebattle'],
 ];
 
 const OBJECTIVE_VERBS = [
@@ -128,7 +128,7 @@ export function levelInfo(gradeIndexValue: number, n: number): LevelInfo {
   const subject = subjects[Math.floor(slot / 10)] ?? subjects[0] ?? '';
   const topic = capitalize((topics[slot] ?? '').trim());
   const beat = slot % 10;
-  const gameId = MISSION_GAMES[beat]![hash(topic + slot) % 3]!;
+  const gameId = MISSION_GAMES[beat]![hash(`${gradeName}:${subject}:${topic}`) % MISSION_GAMES[beat]!.length]!;
   return {
     id: `${GRADE_IDS[gradeIndexValue] ?? 'grade'}-${String(n).padStart(3, '0')}`,
     gradeIndex: gradeIndexValue,
@@ -150,6 +150,10 @@ export function levelInfo(gradeIndexValue: number, n: number): LevelInfo {
 
 export function levelsOf(gradeIndexValue: number): LevelInfo[] {
   return Array.from({ length: 100 }, (_, i) => levelInfo(gradeIndexValue, i + 1));
+}
+
+export function learningFormatForLevel(levelNumber: number): '2D' | '3D' {
+  return levelNumber % 2 === 0 ? '3D' : '2D';
 }
 
 /** One comprehension check per level, built from the real domain map. */

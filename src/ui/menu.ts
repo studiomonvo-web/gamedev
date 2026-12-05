@@ -45,6 +45,8 @@ export interface MenuHooks {
   toggleMusic(): void;
   /** Opens the education flow (NookPlay Belajar). Optional so tests/embeds can omit it. */
   onBelajar?(): void;
+  /** Opens the standalone 3D game. */
+  on3D?(): void;
 }
 
 /** Short neutral control categories for the library cards. */
@@ -284,6 +286,7 @@ export class MenuScene implements Scene {
   private titleLayout(): {
     play: Rect;
     cup: Rect;
+    threeD: Rect;
     how: Rect;
     seats: Rect[];
     gear: { x: number; y: number; d: number };
@@ -300,16 +303,17 @@ export class MenuScene implements Scene {
     const playY = h * 0.43;
     const rowH = Math.min(h * 0.12, 84);
     const rowY = playY + playH + h * 0.035;
-    const gap = 16;
-    const half = (bw - gap) / 2;
+    const thirdGap = 10;
+    const third = (bw - thirdGap * 2) / 3;
     const seatH = Math.min(h * 0.1, 70);
     const seatY = rowY + rowH + h * 0.05;
     const sw = Math.min(110, bw / 3 - 10);
     const d = Math.min(64, h * 0.1);
     return {
       play: { x: cx - bw / 2, y: playY, w: bw, h: playH },
-      cup: { x: cx - bw / 2, y: rowY, w: half, h: rowH },
-      how: { x: cx + gap / 2, y: rowY, w: half, h: rowH },
+      cup: { x: cx - bw / 2, y: rowY, w: third, h: rowH },
+      threeD: { x: cx - third / 2, y: rowY, w: third, h: rowH },
+      how: { x: cx + bw / 2 - third, y: rowY, w: third, h: rowH },
       seats: [2, 3, 4].map((_, i) => ({ x: cx - (sw * 3 + 24) / 2 + i * (sw + 12), y: seatY, w: sw, h: seatH })),
       gear: { x: w - sf.right - 20 - d * 1.9, y: sf.top + 18 + d / 2, d },
       sound: { x: w - sf.right - 14 - d / 2, y: sf.top + 18 + d / 2, d },
@@ -327,6 +331,10 @@ export class MenuScene implements Scene {
     if (this.press(L.cup)) {
       if (this.hooks.onBelajar) this.hooks.onBelajar();
       else this.go('cup');
+      return;
+    }
+    if (this.press(L.threeD)) {
+      this.hooks.on3D?.();
       return;
     }
     if (this.press(L.how)) {
@@ -420,6 +428,7 @@ export class MenuScene implements Scene {
       pressed: hot(L.play),
     });
     button(g, L.cup.x, L.cup.y, L.cup.w, L.cup.h, this.hooks.onBelajar ? 'BELAJAR' : 'CUP', { fill: P.yellow, size: L.cup.h * 0.4, icon: this.hooks.onBelajar ? 'book' : 'trophy', pressed: hot(L.cup) });
+    button(g, L.threeD.x, L.threeD.y, L.threeD.w, L.threeD.h, 'GAME 3D', { fill: P.cyan, textColor: P.ink, size: L.threeD.h * 0.36, pressed: hot(L.threeD) });
     button(g, L.how.x, L.how.y, L.how.w, L.how.h, 'HOW TO', { fill: P.cyan, textColor: P.ink, size: L.how.h * 0.36, pressed: hot(L.how) });
     L.seats.forEach((r, i) => {
       const on = this.app.playerCount === i + 2;

@@ -2,6 +2,7 @@ import type { App } from '../core/app';
 import {
   GRADES,
   gradeStars,
+  learningFormatForLevel,
   levelInfo,
   starsOf,
   subjectColor,
@@ -20,6 +21,8 @@ export interface BelajarHooks {
   exit(): void;
   /** Open the level: runs its mini-game with the lesson's objects swapped in. */
   play(gameId: string, lesson: Lesson, level: LevelInfo): void;
+  /** Launch the matching 3D environment for alternating curriculum levels. */
+  play3D(level: LevelInfo): void;
 }
 
 type BScreen = 'grades' | 'subjects' | 'levels';
@@ -149,6 +152,10 @@ export class BelajarScene implements Scene {
   private openLevel(i: number): void {
     this.app.audio.click();
     const level = levelInfo(this.grade, this.subject * PER_SUBJECT + i + 1);
+    if (learningFormatForLevel(level.n) === '3D') {
+      this.hooks.play3D(level);
+      return;
+    }
     this.hooks.play(level.gameId, buildLesson(level), level);
   }
 
@@ -232,11 +239,14 @@ export class BelajarScene implements Scene {
       const lesson = buildLesson(level);
       const preview = lessonTokenAt(lesson, 0);
       if (preview) drawLessonToken(g, preview, r.x + 46, r.y + r.h * 0.5, Math.min(62, r.h * 0.5), 0, 1);
-      label(g, `LEVEL ${i + 1}`, r.x + r.w - 16, r.y + r.h * 0.34, 20, '#ffffff', 'right', 4, P.ink);
+      const format = learningFormatForLevel(level.n);
+      const levelLabel = `LEVEL ${i + 1} · ${format}`;
+      label(g, levelLabel, r.x + r.w - 16, r.y + r.h * 0.34, fitSize(g, levelLabel, 20, r.w - 24), '#ffffff', 'right', 4, P.ink);
       label(g, level.topic, r.x + r.w - 16, r.y + r.h * 0.6, fitSize(g, level.topic, 14, r.w - 100), 'rgba(255,255,255,0.92)', 'right', 3, P.ink);
       this.stars(g, r.x + r.w - 16 - 20 * 1.15 * 2, r.y + r.h * 0.84, 13, stars);
     });
     const a = this.area();
-    label(g, 'Pilih level - langsung main, objectnya jadi materi level ini', a.x + a.w / 2, a.y - 14, 16, P.cream, 'center', 3, P.ink);
+    const formatHint = 'Level ganjil 2D · genap 3D · topik dan progres sama';
+    label(g, formatHint, a.x + a.w / 2, a.y - 14, fitSize(g, formatHint, 16, a.w - 16), P.cream, 'center', 3, P.ink);
   }
 }

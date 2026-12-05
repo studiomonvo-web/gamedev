@@ -16,6 +16,7 @@ import { MatchScene } from './core/match';
 import { makeRng } from './core/rng';
 import { byte } from './core/seed';
 import { applyCupRound, createCup, type CupState } from './core/tournament';
+import { recordStars, type LevelInfo } from './core/curriculum';
 import type { GameDef, GameMode, RoundOutcome } from './core/types';
 import { CATALOG, findGame, gamesFor } from './games';
 import type { Lesson } from './core/lesson';
@@ -32,14 +33,31 @@ armTapHaptics(document);
 let menu: MenuScene;
 let cup: CupState | null = null;
 let belajar: BelajarScene | null = null;
+let embeddedGameFrame: HTMLIFrameElement | null = null;
+let embeddedGameMessage: ((event: MessageEvent) => void) | null = null;
+let embeddedGameCloseButton: HTMLButtonElement | null = null;
+let embeddedGameEscape: ((event: KeyboardEvent) => void) | null = null;
+
+function closeEmbeddedGame(): void {
+  if (embeddedGameMessage) window.removeEventListener('message', embeddedGameMessage);
+  if (embeddedGameEscape) window.removeEventListener('keydown', embeddedGameEscape);
+  embeddedGameMessage = null;
+  embeddedGameEscape = null;
+  embeddedGameCloseButton?.remove();
+  embeddedGameCloseButton = null;
+  embeddedGameFrame?.remove();
+  embeddedGameFrame = null;
+}
 
 function goMenu(): void {
+  closeEmbeddedGame();
   cup = null;
   belajar = null;
   menu = new MenuScene(app, {
     startGame: (def, mode) => startGame(def, mode),
     startCup: (rounds) => startCup(rounds),
     onBelajar: () => openBelajar(),
+    on3D: () => openStandalone3D(),
     setPlayerCount: (n) => {
       app.playerCount = n;
       app.input.players = n;
@@ -97,13 +115,14 @@ function backToLibrary(def: GameDef): void {
 function openBelajar(): void {
   belajar = new BelajarScene(app, {
     exit: () => goMenu(),
-    play: (gameId, lesson) => startBelajarGame(gameId, lesson),
+    play: (gameId, lesson, level) => startBelajarGame(gameId, lesson, level),
+    play3D: (level) => startBelajar3D(level),
   });
   app.setScene(belajar);
 }
 
 /** Plays the mini-game linked to a level, with the lesson's objects swapped in. */
-function startBelajarGame(gameId: string, lesson: Lesson): void {
+function startBelajarGame(gameId: string, lesson: Lesson, level: LevelInfo): void {
   const def = findGame(gameId) ?? CATALOG[0];
   if (!def) return;
   const seats = Math.max(def.minPlayers, Math.min(def.maxPlayers, Math.max(2, app.playerCount)));
@@ -115,6 +134,7 @@ function startBelajarGame(gameId: string, lesson: Lesson): void {
       seed: byte(),
       lesson,
       onDone: () => {
+        recordStars(level.id, 1);
         if (belajar) app.setScene(belajar);
         else goMenu();
       },
@@ -129,6 +149,58 @@ function startBelajarGame(gameId: string, lesson: Lesson): void {
     app.fx,
   );
   app.setScene(match);
+}
+
+function openStandalone3D(): void {
+  if (embeddedGameFrame) return;
+  const frame = document.createElement('iframe');
+  frame.title = 'NookPlay Game 3D';
+  frame.src = '/hunyuan-treehouse-game/index.html';
+  frame.allow = 'autoplay; fullscreen';
+  frame.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;border:0;z-index:10000;background:#102e35';
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.textContent = 'KEMBALI';
+  closeButton.setAttribute('aria-label', 'Kembali ke menu NookPlay');
+  closeButton.style.cssText = 'position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:10001;padding:12px 18px;border:3px solid #082236;border-radius:12px;background:#ffe26b;color:#082236;font:700 15px system-ui;cursor:pointer;box-shadow:0 4px 0 #082236';
+  closeButton.addEventListener('click', closeEmbeddedGame);
+  embeddedGameFrame = frame;
+  embeddedGameCloseButton = closeButton;
+  embeddedGameEscape = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape') closeEmbeddedGame();
+  };
+  window.addEventListener('keydown', embeddedGameEscape);
+  document.body.append(frame, closeButton);
+}
+
+/** Runs the same curriculum level in the embedded 3D world. */
+function startBelajar3D(level: LevelInfo): void {
+  if (embeddedGameFrame) return;
+  const frame = document.createElement('iframe');
+  frame.title = `3D · ${level.topic}`;
+  const gameLevelId = `${level.gradeName.replace(/[^a-z\d]/gi, '').toUpperCase()}-${String(level.n).padStart(3, '0')}`;
+  const gameUrl = new URL('/hunyuan-treehouse-game/index.html', window.location.origin);
+  gameUrl.searchParams.set('embedded', '1');
+  gameUrl.searchParams.set('level', gameLevelId);
+  gameUrl.searchParams.set('curriculumLevel', level.id);
+  frame.src = gameUrl.href;
+  frame.allow = 'autoplay; fullscreen';
+  frame.style.cssText = 'position:fixed;inset:0;width:100vw;height:100dvh;border:0;z-index:10000;background:#102e35';
+  embeddedGameFrame = frame;
+
+  const finish = (event: MessageEvent): void => {
+    if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+    const data = event.data as { channel?: string; type?: string; levelId?: string; correct?: boolean } | null;
+    if (!data || data.channel !== 'nookplay-3d' || data.levelId !== level.id) return;
+    if (data.type !== 'level-complete' && data.type !== 'level-exit') return;
+    if (data.type === 'level-complete' && data.correct === true) recordStars(level.id, 1);
+    closeEmbeddedGame();
+    if (belajar) app.setScene(belajar);
+    else goMenu();
+  };
+  embeddedGameMessage = finish;
+  window.addEventListener('message', finish);
+  document.body.appendChild(frame);
 }
 
 function startCup(rounds: number): void {

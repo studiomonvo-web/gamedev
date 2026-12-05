@@ -47,7 +47,7 @@ class SnakeGame extends MiniGame {
     this.food = [];
     for (let i = 0; i < 7; i++) this.spawnFood();
     this.tick = 0;
-    this.env.setHint('Steer your snake · eat fruit · avoid every body');
+    this.env.setHint('Guide the number trail · collect lesson tokens · avoid collisions');
   }
 
   private spawnFood(): void {
@@ -1660,14 +1660,14 @@ class Shuffle extends MiniGame {
 export const arcadeGames: GameDef[] = [
   {
     id: 'snake',
-    name: 'Number Snake',
-    blurb: 'Grow a long streak without crashing.',
+    name: 'Number Trail',
+    blurb: 'Collect learning tokens and grow your trail without collisions.',
     tags: ['ARCADE'],
     minPlayers: 2,
     maxPlayers: 4,
     control: 'stick',
     duration: 55,
-    instructions: ['Tap left or right to steer.', 'Eat fruit to grow and score.', 'Crashing resets your snake.', 'Winner: the longest snake when the clock runs out.'],
+    instructions: ['Tap left or right to steer.', 'Collect lesson tokens to grow your trail.', 'Avoid walls and other trails.', 'The longest trail wins when time runs out.'],
     icon: 'animal.snake',
     create: () => new SnakeGame(),
   },

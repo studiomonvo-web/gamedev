@@ -38,7 +38,7 @@ import { makeRng } from './rng';
 import { zones as seatZones } from '../games/shared';
 import { PLAYER_COLORS } from './types';
 import { setVisualScale } from '../games/shared';
-import { setActiveLesson, type Lesson } from './lesson';
+import { lessonGameTitle, setActiveLesson, type Lesson } from './lesson';
 import type { BotIntent, GameDef, GameEnv, GameMode, MiniGame, PlayerSlot, Rect, RoundOutcome, Vec } from './types';
 import { designArena, designH, designW, isPortrait, safe, view } from './viewport';
 
@@ -1294,6 +1294,10 @@ export class MatchScene implements Scene {
     return Math.max(12, Math.min(26, designW() * 0.018));
   }
 
+  private roundTitle(): string {
+    return lessonGameTitle(this.cfg.lesson, this.cfg.def.name);
+  }
+
   private hudY(): number {
     const scale = view().scale || 1;
     return Math.max(8, safe().top / scale + 8);
@@ -1316,14 +1320,15 @@ export class MatchScene implements Scene {
     g.fillRect(0, y + barH - 3, designW(), 3);
     g.restore();
 
-    const name = this.cfg.def.name.toUpperCase();
+    const name = this.roundTitle().toUpperCase();
     const size = Math.min(28, Math.max(16, designH() * 0.04));
     g.save();
-    g.font = `800 ${size}px ${GAME_FONT}`;
+    const nameSize = fitSize(g, name, size, designW() * 0.28);
+    g.font = `800 ${nameSize}px ${GAME_FONT}`;
     const nw = g.measureText(name).width;
     g.restore();
     const nameW = Math.min(designW() * 0.3, Math.max(120, nw + 20));
-    label(g, name, pad + 4, y + 4 + (barH - 8) / 2, Math.min(size, 20), P.paper, 'left');
+    label(g, name, pad + 4, y + 4 + (barH - 8) / 2, Math.min(nameSize, 20), P.paper, 'left');
 
     const tag = this.cfg.def.tags[0] ?? 'ARCADE';
     typeBadge(g, pad + nameW + 8, y + 6, TYPE_OF[tag] ?? 'PARTY', TYPE_COLOR[tag] ?? P.grape, 11);
@@ -1581,15 +1586,15 @@ export class MatchScene implements Scene {
     const align: CanvasTextAlign = land ? 'left' : 'center';
     const tx = land ? colX : w / 2;
     const ny = land ? h * 0.27 : h * 0.54;
-    const name = def.name.toUpperCase();
-    const nameSize = Math.max(22, Math.min(land ? 52 : 40, colW / (name.length * 0.66)));
+    const name = this.roundTitle().toUpperCase();
+    const nameSize = fitSize(g, name, land ? 52 : 40, colW - 20);
     g.save();
     g.globalAlpha = Math.min(1, cp * 1.5);
     title(g, name, tx, ny, nameSize, P.paper, align, 10, P.ink);
     const gy = ny + nameSize * 0.8;
     const gh = 64;
     panel(g, colX, gy, colW, gh, { fill: P.paper, rimWidth: 5, radius: 18, shadow: 6, gloss: false });
-    const blurb = def.blurb.toUpperCase();
+    const blurb = (this.cfg.lesson?.subject ?? def.blurb).toUpperCase();
     const bs = fitSize(g, blurb, Math.min(22, colW * 0.05), colW - 36);
     label(g, blurb, colX + colW / 2, gy + gh / 2 + 2, bs, P.ink, 'center');
     def.instructions.slice(0, 2).forEach((line, i) => {
@@ -1942,7 +1947,7 @@ export class MatchScene implements Scene {
     g.fillRect(card.x, card.y, card.w, 62);
     g.restore();
     title(g, 'PAUSED', designW() / 2, card.y + 33, 30, P.paper, 'center', 5, P.ink);
-    label(g, this.cfg.def.name.toUpperCase(), designW() / 2, card.y + 82, 18, P.paper);
+    label(g, this.roundTitle().toUpperCase(), designW() / 2, card.y + 82, fitSize(g, this.roundTitle().toUpperCase(), 18, card.w - 28), P.paper);
     label(g, 'ROUND STATUS', designW() / 2, card.y + 112, 14, P.cream, 'center');
     const items = this.pauseItems();
     for (let i = 0; i < items.length; i++) {

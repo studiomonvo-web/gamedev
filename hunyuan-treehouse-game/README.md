@@ -32,10 +32,18 @@ Move through the treehouse to collect the glowing book stacks and answer the
 curriculum question in the pop-up. Correct answers earn +15 stars. No characters
 are rendered; movement uses an invisible anchor.
 
+## Level environments
+
+Each lesson selects a hand-authored world layout within its grade band. A
+subject-specific station name and a curated color palette change with the
+lesson. Decorative layouts are deterministic and staged around clear
+landmarks, rather than randomly scattered.
+
 ## Files
 
 - `index.html`, `style.css` — UI/HUD
 - `game.js` — Three.js scene assembly, movement, collection, quiz UI
+- `environments.js` — deterministic grade-band layouts, subject stations, and palettes
 - `server.js` — zero-dependency static server + `/api/curriculum`
 - `curriculum.json` — question bank by strand
 - `models/` — Polyfork GLB assets (CC BY 4.0)

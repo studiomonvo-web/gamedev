@@ -32,6 +32,10 @@ export interface Lesson {
   words: string[];
 }
 
+export function lessonGameTitle(lesson: Pick<Lesson, 'topic'> | null | undefined, fallback: string): string {
+  return lesson?.topic.trim() || fallback;
+}
+
 const INK = '#0c2740';
 const PAPER = '#ffffff';
 const SHAPES: TokenShape[] = ['circle', 'square', 'triangle', 'star', 'hex', 'heart'];

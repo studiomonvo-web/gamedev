@@ -1,0 +1,16 @@
+Full-body player characters (red.png, blue.png, green.png, yellow.png)
+=====================================================================
+
+Assets created by Raphael Goncalves (Rgsdev).
+Licensed CC0 1.0 (public domain, commercial use allowed, credit not required).
+
+Source: "Free 2D Animated Vector Game Character Sprites"
+https://opengameart.org/content/free-cc0-modular-animated-vector-characters-2d
+
+The shipped files are the idle frame from the four "Full body animated
+characters", cropped to their alpha bounds and scaled to 160x160. The rest of
+the pack (walk, hit, jump, death frames) is not needed by NookPlay's
+single-frame sprite pipeline yet.
+
+
+NOTE (v12): the PNGs in this folder were redrawn in-house as paper cut-out characters (white die-cut edge, layered paper, fold highlights). The original CC0 Rgsdev art is no longer shipped here.

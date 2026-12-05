@@ -1,0 +1,103 @@
+{
+  "framework": "Cambridge Primary English",
+  "stage": 3,
+  "strands": ["Reading", "Writing", "Grammar", "Vocabulary", "Spelling", "Speaking & Listening"],
+  "questions": [
+    {
+      "id": 1,
+      "strand": "Reading",
+      "question": "A sentence says: 'The canopy sheltered the birds from the rain.' What does 'canopy' mean here?",
+      "options": ["A covering of leaves and branches", "A small wooden ladder", "A type of rain cloud"],
+      "answer": 0,
+      "explanation": "In a tree, the canopy is the leafy roof that gives shelter."
+    },
+    {
+      "id": 2,
+      "strand": "Vocabulary",
+      "question": "Which word is the best synonym for 'journey'?",
+      "options": ["Trip", "Rest", "Game"],
+      "answer": 0,
+      "explanation": "A journey is a trip from one place to another."
+    },
+    {
+      "id": 3,
+      "strand": "Grammar",
+      "question": "Choose the correctly punctuated sentence.",
+      "options": ["Where are you going, Sam?", "Where are you going Sam?", "where are you going, Sam?"],
+      "answer": 0,
+      "explanation": "Use a capital letter to start and a comma before the name."
+    },
+    {
+      "id": 4,
+      "strand": "Spelling",
+      "question": "Which word is spelled correctly?",
+      "options": ["Because", "Becauze", "Becose"],
+      "answer": 0,
+      "explanation": "'Because' is the correct spelling."
+    },
+    {
+      "id": 5,
+      "strand": "Writing",
+      "question": "Which sentence is a descriptive sentence?",
+      "options": ["The old wooden ladder creaked softly in the wind.", "The ladder was there.", "A ladder is used for climbing."],
+      "answer": 0,
+      "explanation": "Descriptive writing uses details that help the reader imagine the scene."
+    },
+    {
+      "id": 6,
+      "strand": "Grammar",
+      "question": "Which word is a verb?\n'The children climbed the tall tree.'",
+      "options": ["climbed", "children", "tree"],
+      "answer": 0,
+      "explanation": "A verb is an action word: climbed."
+    },
+    {
+      "id": 7,
+      "strand": "Reading",
+      "question": "Read: 'The lantern glowed as darkness fell.' Why did the lantern glow?",
+      "options": ["It was getting dark", "It was sunny", "It was broken"],
+      "answer": 0,
+      "explanation": "The clue 'darkness fell' tells us why light was needed."
+    },
+    {
+      "id": 8,
+      "strand": "Vocabulary",
+      "question": "Which word means 'a place that keeps you safe'?",
+      "options": ["Shelter", "Bridge", "Bundle"],
+      "answer": 0,
+      "explanation": "A shelter protects you from danger or bad weather."
+    },
+    {
+      "id": 9,
+      "strand": "Spelling",
+      "question": "Which word has the correct 'ie' or 'ei' spelling?",
+      "options": ["field", "feild", "fielde"],
+      "answer": 0,
+      "explanation": "'Field' follows the 'i before e' rule."
+    },
+    {
+      "id": 10,
+      "strand": "Speaking & Listening",
+      "question": "When a classmate is speaking, what should a good listener do?",
+      "options": ["Look at them and wait your turn", "Interrupt with your own story", "Look out of the window"],
+      "answer": 0,
+      "explanation": "Good listeners give attention and take turns."
+    },
+    {
+      "id": 11,
+      "strand": "Writing",
+      "question": "Which sentence has a correct full stop?",
+      "options": ["We played in the treehouse.", "We played in the treehouse", "we played in the treehouse."],
+      "answer": 0,
+      "explanation": "A sentence starts with a capital letter and ends with a full stop."
+    },
+    {
+      "id": 12,
+      "strand": "Reading",
+      "question": "'The bridge crossed the river.' What is the purpose of a bridge?",
+      "options": ["To cross over something", "To store water", "To make a shadow"],
+      "answer": 0,
+      "explanation": "A bridge lets people cross a river or gap."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<canvas id=c width=320 height=320></canvas>
+<script>
+const INK='#2b1a3c';
+function dk(h,a){const n=parseInt(h.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;return `rgb(${Math.round(r*(1-a))},${Math.round(g*(1-a))},${Math.round(b*(1-a))})`}
+function layer(g,path,fill,th=3){
+  g.save();g.fillStyle=dk(fill,0.28);g.translate(0,th);path(g);g.fill();g.restore();
+  g.save();g.fillStyle=fill;path(g);g.fill();g.clip();
+  g.fillStyle='rgba(255,255,255,0.18)';g.beginPath();g.moveTo(0,0);g.lineTo(160,0);g.lineTo(0,120);g.closePath();g.fill();
+  let s=11;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  for(let i=0;i<40;i++){g.fillStyle=r()>0.5?'rgba(255,255,255,0.22)':'rgba(0,0,0,0.08)';g.fillRect(r()*160,r()*160,1,1)}
+  g.restore();
+  g.save();g.strokeStyle='rgba(255,255,255,0.35)';g.lineWidth=1.2;path(g);g.stroke();g.restore();
+}
+const ell=(x,y,rx,ry,rot=0)=>g=>{g.beginPath();g.ellipse(x,y,rx,ry,rot,0,Math.PI*2)};
+const poly=pts=>g=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()};
+const TEAM={red:'#e8453c',blue:'#2f7de1',green:'#35b95a',yellow:'#ffc229'};
+const HAIR={red:'#b8281f',blue:'#2a5fc0',green:'#1f8f42',yellow:'#e0a000'};
+function hair(g,col,kind,hx,hy){
+  const c=HAIR[col];
+  if(kind==='spike'){layer(g,poly([[hx-38,hy-6],[hx-40,hy-30],[hx-24,hy-22],[hx-20,hy-46],[hx-6,hy-30],[hx+4,hy-52],[hx+14,hy-30],[hx+28,hy-46],[hx+30,hy-22],[hx+42,hy-28],[hx+38,hy-4],[hx+20,hy-18],[hx-20,hy-18]]),c,2)}
+  if(kind==='cap'){layer(g,ell(hx,hy-18,40,26),c,2);layer(g,ell(hx+20,hy-6,26,8,0.12),dk(c,0.15).startsWith('rgb')?c:c,2)}
+  if(kind==='curl'){[[-24,-26],[-4,-34],[18,-30],[32,-18],[-34,-12]].forEach(p=>layer(g,ell(hx+p[0],hy+p[1],17,17),c,2))}
+  if(kind==='crown'){layer(g,poly([[hx-34,hy-14],[hx-36,hy-42],[hx-18,hy-28],[hx,hy-50],[hx+18,hy-28],[hx+36,hy-42],[hx+34,hy-14]]),c,2)}
+}
+const KIND={red:'cap',blue:'spike',green:'curl',yellow:'crown'};
+function figure(g,col,o){
+  const T=TEAM[col];
+  const by=o.bounce||0, tilt=o.tilt||0, ls=o.lstep||0, rs=o.rstep||0, hs=o.hand||0;
+  g.save();g.translate(80,0);g.rotate(tilt);g.translate(-80,0);
+  // feet
+  layer(g,ell(64+ls*0.3,140-Math.max(0,-ls)*0.5-by*0.2,14,7),'#3a2a52',2);
+  layer(g,ell(96+rs*0.3,140-Math.max(0,-rs)*0.5-by*0.2,14,7),'#3a2a52',2);
+  // body
+  layer(g,ell(80,108-by,24,24),T,3);
+  layer(g,ell(80,114-by,12,10),dk(T,0.2),1);
+  // hands
+  layer(g,ell(46-hs,112-by,11,11),'#f0c9a0',2);
+  layer(g,ell(114+hs,112-by,11,11),'#f0c9a0',2);
+  // head
+  const hx=80,hy=64-by;
+  layer(g,ell(hx,hy,40,38),'#f3d2aa',3);
+  hair(g,col,KIND[col],hx,hy);
+  [[-16,-2],[16,-2]].forEach(p=>{layer(g,ell(hx+p[0],hy+p[1],11,12),'#ffffff',1);g.fillStyle=INK;g.beginPath();g.arc(hx+p[0]+1.5,hy+p[1]+1,6,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(hx+p[0]+3.5,hy+p[1]-1.5,2,0,7)});
+  g.fillStyle='#fff';[[-16,-2],[16,-2]].forEach(p=>{g.beginPath();g.arc(hx+p[0]+3.5,hy+p[1]-1.5,2,0,7);g.fill()});
+  g.fillStyle='rgba(255,110,130,0.55)';g.beginPath();g.ellipse(hx-28,hy+12,8,5,0,0,7);g.ellipse(hx+28,hy+12,8,5,0,0,7);g.fill();
+  g.strokeStyle=INK;g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(hx-9,hy+17);g.quadraticCurveTo(hx,hy+25,hx+9,hy+17);g.stroke();
+  g.restore();
+}
+window.frame=(col,kind,i)=>{
+  const S=2;const src=document.createElement('canvas');src.width=160*S;src.height=160*S;const sg=src.getContext('2d');sg.scale(S,S);
+  let o={};
+  if(kind==='idle'){const p=i/4*Math.PI*2;o={bounce:Math.sin(p)*2,hand:Math.sin(p+1)*2,tilt:Math.sin(p)*0.015}}
+  else if(kind==='walk'){const p=i/8*Math.PI*2;o={bounce:Math.abs(Math.sin(p))*6,lstep:Math.sin(p)*12,rstep:-Math.sin(p)*12,hand:Math.sin(p)*5,tilt:Math.sin(p)*0.06}}
+  figure(sg,col,o);
+  const out=document.createElement('canvas');out.width=160*S;out.height=160*S;const og=out.getContext('2d');
+  const sil=document.createElement('canvas');sil.width=160*S;sil.height=160*S;const lg=sil.getContext('2d');lg.drawImage(src,0,0);lg.globalCompositeOperation='source-in';lg.fillStyle='#fff';lg.fillRect(0,0,160*S,160*S);
+  og.save();og.globalAlpha=0.3;const sh=document.createElement('canvas');sh.width=160*S;sh.height=160*S;const hg=sh.getContext('2d');hg.drawImage(sil,0,0);hg.globalCompositeOperation='source-in';hg.fillStyle=INK;hg.fillRect(0,0,160*S,160*S);og.drawImage(sh,0,5);og.restore();
+  for(let a=0;a<20;a++){const ang=a/20*Math.PI*2;og.drawImage(sil,Math.cos(ang)*5,Math.sin(ang)*5)}
+  og.drawImage(src,0,0);
+  const fin=document.createElement('canvas');fin.width=160;fin.height=160;const fg=fin.getContext('2d');fg.imageSmoothingQuality='high';fg.drawImage(out,0,0,160,160);
+  return fin.toDataURL('image/png');
+};
+</script>

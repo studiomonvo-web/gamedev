@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <!-- viewport: no scaling, covers safe areas, disables double-tap zoom -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#8237d8" />
+    <!-- iOS full-screen web app -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Fifty local multiplayer minigames for 2, 3 or 4 players on one screen." />
+    <title>NookPlay — local party mini games</title>
+    <!-- Game faces: fetch them while the modules are still parsing. -->
+    <link rel="preload" href="/assets/fonts/Baloo2.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="icon" type="image/png" href="/assets/nookplay-icon.png" />
+    <link rel="apple-touch-icon" href="/assets/nookplay-icon.png" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="NookPlay game canvas"></canvas>
+      <div id="boot" aria-hidden="true">
+        <div class="boot-mark">NOOKPLAY</div>
+        <div class="dots"><i></i><i></i><i></i><i></i></div>
+        <div class="boot-bar"><span></span></div>
+        <div class="boot-note">WARMING UP THE PLAYFIELD</div>
+      </div>
+    </div>
+    <!-- Reads env(safe-area-inset-*) back into JS (see app.ts). -->
+    <div id="safe-probe" aria-hidden="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  <div id="rotate" aria-hidden="true"><div class="rot-phone"></div><div class="rot-title">PUTAR HP KAMU</div><div class="rot-sub">Mainkan dalam mode landscape</div></div>
+</body>
+</html>

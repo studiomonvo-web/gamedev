@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "archiveSha256": "21e4045c6dbff7ac92d56049429cc3f165115c503f3dd32de2a9eef3a20214d2",
+  "archiveSizeBytes": 365679,
+  "members": [
+    {
+      "member": "PNG/Retina/ball_blue_large.png",
+      "sha256": "90932db3c754ee65418b6df449ad6eddf1075bd5694fe6216420cca77e6f1b7b",
+      "sizeBytes": 2080
+    },
+    {
+      "member": "PNG/Retina/ball_blue_large_alt.png",
+      "sha256": "5155e1b4a75f89154be6087282079599372d495e7620f48e246d11830b1bfce5",
+      "sizeBytes": 2596
+    },
+    {
+      "member": "PNG/Retina/ball_red_large.png",
+      "sha256": "84e69392ba8196ce18ad7547430b7f423438d32c99236bdf62d6a5c800b23475",
+      "sizeBytes": 2082
+    },
+    {
+      "member": "PNG/Retina/ball_red_large_alt.png",
+      "sha256": "9056441a820403c1f210888c4c25b7eb84323d648b3563ee0823e04ce0e9c3f6",
+      "sizeBytes": 2588
+    }
+  ],
+  "dependencyCoverage": "glb-gltf-obj-mtl-textureatlas-bmfont-tiled",
+  "limitations": [],
+  "catalogSources": [
+    {
+      "snapshotId": "catalog-20260924-japan-characters-scene-removal-v1",
+      "catalogPath": "2d-sprites/props/kenney-rolling-ball-assets/assets.zip"
+    }
+  ],
+  "catalogMetadata": [
+    {
+      "snapshotId": "catalog-20260924-japan-characters-scene-removal-v1",
+      "catalogPath": "2d-sprites/props/kenney-rolling-ball-assets/assets.zip",
+      "metadataPath": "2d-sprites/props/kenney-rolling-ball-assets/metadata.json",
+      "metadataSha256": "d9be4016421f0ffe71c92d770d1c0b80d3ff544a004bd1a424a1da6db9149075",
+      "archiveSha256": "21e4045c6dbff7ac92d56049429cc3f165115c503f3dd32de2a9eef3a20214d2",
+      "source": {
+        "packId": "kenney-rolling-ball-assets",
+        "name": "Rolling Ball Assets",
+        "author": "Kenney",
+        "url": "https://kenney.nl/assets/rolling-ball-assets",
+        "metadataPath": "2d-sprites/props/kenney-rolling-ball-assets/metadata.json",
+        "metadataSha256": "sha256:d9be4016421f0ffe71c92d770d1c0b80d3ff544a004bd1a424a1da6db9149075"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false,
+        "copyrightNoticeRequired": false,
+        "licenseNoticeRequired": false,
+        "modificationNoticeRequired": false,
+        "commercialUseAllowed": true,
+        "editableProjectDistributionAllowed": true,
+        "reusableTemplateDistributionAllowed": true
+      }
+    }
+  ]
+}

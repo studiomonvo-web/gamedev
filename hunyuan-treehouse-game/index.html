@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Treehouse Quest — 1400 Level Kurikulum</title>
+<link rel="stylesheet" href="/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-left">
+      <button id="menu-btn" class="round-btn" aria-label="Menu">
+        <span class="bars"><i></i><i></i><i></i></span>
+      </button>
+      <div class="badges">
+        <div class="badge"><span class="shield">ID</span> <b id="level-badge">—</b></div>
+        <div class="badge"><span class="grade-dot"></span> <b id="grade-badge">—</b></div>
+        <div class="badge"><span class="star"></span> <b id="star-val">0</b></div>
+      </div>
+    </div>
+    <button id="settings-btn" class="round-btn right" aria-label="Pengaturan">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/>
+        <path fill="currentColor" d="M10.6 2h2.8l.4 2.3 1.7.7 2-1.2 2 2-1.2 2 .7 1.7 2.3.4v2.8l-2.3.4-.7 1.7 1.2 2-2 2-2-1.2-1.7.7-.4 2.3h-2.8l-.4-2.3-1.7-.7-2 1.2-2-2 1.2-2-.7-1.7L2 13.6v-2.8l2.3-.4.7-1.7L3.8 6.7l2-2 2 1.2 1.7-.7L10.6 2z" opacity=".55"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- View toolbar -->
+  <div id="view-bar">
+    <div class="view-title">VIEW</div>
+    <button class="view-btn" data-view="upper">TOP</button>
+    <button class="view-btn" data-view="mid">MID</button>
+    <button class="view-btn" data-view="ground">GROUND</button>
+    <button class="view-btn" data-view="overview">MAP</button>
+  </div>
+
+  <div id="compass">
+    <div id="compass-arrow">&#9650;</div>
+    <span>N</span>
+  </div>
+
+  <div id="tap-mark"></div>
+
+  <!-- Mission brief (auto-dismiss) -->
+  <div id="mission-panel" class="hidden">
+    <div class="mission-card">
+      <div class="mission-header">
+        <span class="mission-kicker">🎯 MISI AKTIF</span>
+        <span id="mission-id" class="mission-id-badge">—</span>
+      </div>
+      <div id="mission-topic" class="mission-topic">—</div>
+      <div id="mission-desc" class="mission-desc">—</div>
+      <div id="mission-spot" class="mission-spot">📍 —</div>
+    </div>
+  </div>
+
+  <div id="hint">WASD gerak &nbsp;·&nbsp; SPACE lompat &nbsp;·&nbsp; SHIFT lari &nbsp;·&nbsp; DRAG lihat &nbsp;·&nbsp; Dekati ✨ untuk misi</div>
+
+  <div id="toast"></div>
+
+  <!-- Quiz / challenge modal -->
+  <div id="quiz" class="hidden">
+    <div class="quiz-card">
+      <div class="quiz-head">
+        <div>
+          <div class="quiz-kicker">TANTANGAN LEVEL</div>
+          <div id="quiz-strand" class="quiz-strand">—</div>
+          <div id="quiz-word" class="quiz-word">—</div>
+        </div>
+        <button id="quiz-close" class="quiz-close" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="quiz-label">Pilih jawaban terbaik</div>
+      <div id="quiz-options" class="quiz-options"></div>
+      <div id="quiz-result" class="quiz-result"></div>
+      <button id="quiz-next" class="quiz-next">Lanjut eksplorasi ▶</button>
+    </div>
+  </div>
+
+  <!-- Generic panel (menu / settings / level picker) -->
+  <div id="panel" class="hidden">
+    <div class="panel-card">
+      <button id="panel-close" class="quiz-close" aria-label="Tutup">&times;</button>
+      <div class="panel-title" id="panel-title">Treehouse Quest</div>
+      <div id="panel-body"></div>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading">
+    <div class="loader-ring"></div>
+    <div id="loading-text">Loading Polyfork 3D assets…</div>
+  </div>
+</div>
+<script type="module" src="/game.js"></script>
+</body>
+</html>

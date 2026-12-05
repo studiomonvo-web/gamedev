@@ -1,0 +1,384 @@
+/* Game face: chunky rounded body text. Variable weight so 700-800 stay crisp. */
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('/assets/fonts/Baloo2.ttf') format('truetype-variations');
+  font-weight: 400 800;
+  font-style: normal;
+  /* swap, not block: canvas text must never wait on a font sweep. */
+  font-display: swap;
+}
+
+/* Display face: arcade-cabinet caps for titles, countdowns and winners. */
+@font-face {
+  font-family: 'Bungee';
+  src: url('/assets/fonts/Bungee-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #ffffff;
+  --muted: #dcefff;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1e86c9;
+  color: var(--ink);
+  font-family: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+}
+
+/* dvh keeps the canvas glued to the visible glass while the URL bar collapses. */
+@supports (height: 100dvh) {
+  html,
+  body,
+  #app {
+    height: 100dvh;
+  }
+}
+
+#app {
+  display: block;
+  touch-action: none;
+}
+
+canvas#stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #1e86c9;
+  touch-action: none;
+  image-rendering: auto;
+  cursor: default;
+}
+
+/*
+ * Safe-area probe: padding holds the notch / home-indicator values in CSS
+ * pixels so app.ts can read them back and keep HUD text off the cut-outs.
+ */
+#safe-probe {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+/* Boot: the bright striped carpet, so the hand-off from HTML to canvas is
+   invisible — same violet, same diagonals as the drawn backdrop. */
+#boot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: repeating-linear-gradient(-22deg, #1e86c9 0 56px, #17689c 56px 112px);
+  z-index: 10;
+  transition: opacity 0.3s ease;
+}
+
+#boot.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#boot .boot-mark {
+  font: 400 clamp(34px, 8vw, 84px) 'Bungee', 'Baloo 2', system-ui, sans-serif;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 4px 0 #0f5d97;
+}
+
+#boot .boot-bar {
+  width: min(260px, 62vw);
+  height: 18px;
+  padding: 0;
+  border: 3px solid #0c2740;
+  border-radius: 9px;
+  background: rgba(37, 18, 65, 0.35);
+  overflow: hidden;
+}
+
+#boot .boot-bar span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: #ffd23f;
+  animation: boot-sweep 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  /* Real samples take over from the sweep; width moves like a build loader. */
+  transition: width 0.25s ease;
+}
+
+/* Start gate: the loader locks at 100% and waits for the first tap, the way a
+   native build parks before the audio context wakes up. */
+#boot.ready .dots {
+  display: none;
+}
+
+#boot.ready .boot-note {
+  animation: boot-pulse 1.05s ease-in-out infinite;
+}
+
+#boot .boot-note {
+  font: 800 12px 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  letter-spacing: 2px;
+  color: #e9f5ff;
+}
+
+@keyframes boot-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes boot-sweep {
+  0% {
+    transform: translateX(-105%);
+  }
+  100% {
+    transform: translateX(245%);
+  }
+}
+
+@keyframes boot-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+#boot .dots {
+  display: flex;
+  gap: 12px;
+}
+
+#boot .dots i {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  box-shadow: 0 2px 0 rgba(37, 18, 65, 0.55);
+  animation: boot-hop 1.2s ease-in-out infinite;
+}
+
+#boot .dots i:nth-child(1) {
+  background: #ff8a3d;
+}
+#boot .dots i:nth-child(2) {
+  background: #ffd23f;
+  animation-delay: 0.12s;
+}
+#boot .dots i:nth-child(3) {
+  background: #ffffff;
+  animation-delay: 0.24s;
+}
+#boot .dots i:nth-child(4) {
+  background: #3ecf5f;
+  animation-delay: 0.36s;
+}
+
+@keyframes boot-hop {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+/* Full-screen landscape gate for touch phones. */
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: repeating-linear-gradient(-22deg, #1e86c9 0 56px, #17689c 56px 112px);
+}
+
+#rotate.dismissed {
+  display: none !important;
+}
+
+/* Showing the gate is JS's call now: portrait has to hold steady for a beat
+ * before it counts (see main.ts), so a passing tilt never starts a prompt. */
+#rotate.wanted {
+  display: flex;
+}
+
+.rotate-card {
+  width: min(340px, 100%);
+  padding: 30px 24px 26px;
+  border: 3px solid #0c2740;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 10px 0 rgba(37, 18, 65, 0.3);
+  text-align: center;
+  color: #0c2740;
+  animation: rotate-pop 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.rotate-card h1 {
+  margin: 20px 0 8px;
+  font-family: 'Bungee', 'Baloo 2', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  color: #f2691d;
+}
+
+.rotate-card p {
+  margin: 0 auto 18px;
+  max-width: 260px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #7a55b0;
+}
+
+.rotate-phone {
+  position: relative;
+  width: 58px;
+  height: 100px;
+  margin: 0 auto;
+  border: 4px solid #0c2740;
+  border-radius: 14px;
+  background: #e9f5ff;
+  transform: rotate(0deg);
+  animation: rotate-tilt 2.4s ease-in-out infinite;
+}
+
+.rotate-phone i {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 3px;
+  background: #ff5757;
+}
+
+#rotate-anyway {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 3px solid #0c2740;
+  border-radius: 16px;
+  background: #ffd23f;
+  color: #0c2740;
+  font: 800 16px 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 0 #0c2740;
+}
+
+#rotate-anyway:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0c2740;
+}
+
+@keyframes rotate-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes rotate-tilt {
+  0%,
+  22% {
+    transform: rotate(0deg);
+  }
+  55%,
+  78% {
+    transform: rotate(-90deg) scale(0.94);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+#boot.ready .boot-note {
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  animation: boot-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes boot-pulse {
+  from { transform: scale(0.94); opacity: 0.75; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #1e86c9;
+  color: #fff;
+  font-family: 'Bungee', 'Baloo 2', system-ui, sans-serif;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  touch-action: none;
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate { display: flex; }
+}
+.rot-phone {
+  width: 78px;
+  height: 132px;
+  border: 8px solid #0c2740;
+  border-radius: 20px;
+  background: #ffd23f;
+  box-shadow: 0 8px 0 #0c2740;
+  animation: rot-turn 1.8s ease-in-out infinite;
+}
+@keyframes rot-turn {
+  0%, 20% { transform: rotate(0deg); }
+  60%, 100% { transform: rotate(-90deg); }
+}
+.rot-title { font-size: 30px; -webkit-text-stroke: 6px #0c2740; paint-order: stroke fill; }
+.rot-sub { font-size: 16px; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800; }

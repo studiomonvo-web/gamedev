@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def ksPath = System.getenv('NOOK_KEYSTORE')
+def ksPass = System.getenv('NOOK_KEYSTORE_PASSWORD')
+def ksAlias = System.getenv('NOOK_KEY_ALIAS')
+def keyPass = System.getenv('NOOK_KEY_PASSWORD')
+
+android {
+    namespace 'com.nookplay.party'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.nookplay.party'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ksPath != null) {
+                storeFile file(ksPath)
+                storePassword ksPass
+                keyAlias ksAlias
+                keyPassword keyPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksPath != null) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}

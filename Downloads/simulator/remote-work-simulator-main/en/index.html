@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
+<title>Skyline Travel Co. — Support Console</title>
+<style>
+:root{--bg:#f3f3f5;--cd:#fff;--tx:#1b1b1f;--mu:#6b6b76;--ln:#e2e2e8;--sd:#e8e9ee;--tp:#1c1815;--ac:#2563eb;--ok:#15803d;--bd:#dc2626;--hl:#fff7d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Helvetica Neue",Arial,sans-serif}
+#top{background:var(--tp);color:#fff;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px}
+#top b{font-weight:600}#top .sp{flex:1}#clk{font:700 14px ui-monospace,Menlo,monospace}
+#top select,#top button{background:#2c2724;color:#fff;border:1px solid #4a423c;border-radius:4px;padding:3px 8px;font:inherit;font-size:13px}
+#top button.on{background:var(--ac);border-color:var(--ac)}
+#app{display:grid;grid-template-columns:220px 1fr 300px;min-height:calc(100vh - 48px)}
+#side{background:var(--sd);padding:12px 8px;border-right:1px solid var(--ln);overflow:auto;max-height:calc(100vh - 48px)}
+#side .h{font-size:12px;font-weight:700;color:var(--mu);margin:12px 8px 4px}
+#side a{display:flex;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:4px;cursor:pointer;font-size:14px}
+#side a small{display:block;color:var(--mu);font-size:11px;font-weight:400}
+#side a.on{background:var(--ln)}#side i{font-style:normal;background:#dc2626;color:#fff;border-radius:4px;padding:0 6px;font-size:12px}
+#side .star{color:var(--ac);font-weight:700}
+#main{padding:14px;min-width:0}#right{padding:14px;border-left:1px solid var(--ln);display:flex;flex-direction:column;gap:12px}
+.cd{background:var(--cd);border:1px solid var(--ln);border-radius:6px;padding:12px 14px;margin-bottom:12px}
+.cd h3{margin:0 0 6px;font-size:16px}.mu{color:var(--mu)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--cd);min-width:560px}
+th{text-align:left;font-size:12px;padding:8px;background:var(--sd)}td{padding:8px;border-top:1px solid var(--ln);vertical-align:top}
+tr[data-i]{cursor:pointer}tr.on td{background:var(--hl)}.r{color:var(--bd);font-weight:700}.g{color:var(--ok)}
+pre{background:var(--sd);padding:10px;border-radius:4px;overflow-x:auto;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;background:var(--cd);color:var(--tx);border:1px solid var(--ln);border-radius:6px;font:inherit;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:1px}
+.rg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.rg button{text-align:left;padding:14px;border-radius:6px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font:inherit;cursor:pointer}
+.rg b{display:block;font-size:17px;margin-bottom:4px}
+.m{padding:6px 0;border-bottom:1px solid var(--ln)}.m b{margin-right:6px}
+textarea{width:100%;min-height:180px;background:var(--cd);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:10px;font:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer;margin:8px 8px 0 0}
+details{padding:8px 0;border-bottom:1px solid var(--ln)}summary{cursor:pointer;font-weight:600}
+.wf{list-style:none;margin:10px 0;padding:0;counter-reset:s}.wf li{counter-increment:s;position:relative;padding:6px 0 6px 30px;border-bottom:1px dashed var(--ln);font-size:14px}
+.wf li:before{content:counter(s);position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--sd);border:1px solid var(--ln);display:grid;place-items:center;font:700 11px ui-monospace,monospace}
+.wf li.done:before{content:"✓";background:var(--ok);border-color:var(--ok);color:#fff}.wf li.done{color:var(--mu)}
+.wf li small{display:block;color:var(--tx);font-size:12px;line-height:1.5;background:var(--sd);border:1px solid var(--ln);border-radius:6px;padding:6px 9px;margin-top:5px}.wf .act{display:inline-flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.wf .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--ac);margin-right:6px}
+.chat{border:1px solid var(--ln);border-radius:10px;margin-top:12px;overflow:hidden;background:var(--cd)}.chat-h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--sd);border-bottom:1px solid var(--ln);font-size:13px}.chat-body{padding:12px;display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto}.msg{display:flex}.msg.in{justify-content:flex-start}.msg.out{justify-content:flex-end}.bub{max-width:82%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}.msg.in .bub{background:var(--sd);color:var(--tx);border-bottom-left-radius:4px}.msg.out .bub{background:var(--ac);color:#fff;border-bottom-right-radius:4px}.chat-chk{padding:7px 12px;font-size:12px;border-top:1px dashed var(--ln);color:var(--mu)}.chat-chk .y{color:var(--ok)}.chat-chk .n{color:var(--bd)}.chat-composer{border-top:1px solid var(--ln);padding:10px 12px}.chat-tools{display:flex;gap:8px;margin-bottom:6px}.chat-tools .opt{margin:0;width:auto;padding:6px 10px;font-size:13px}.chat-input{display:flex;gap:8px;align-items:flex-end}.chat-input .reply{flex:1;min-height:60px;max-height:180px;margin:0}.chat-input .btn{white-space:nowrap;align-self:flex-end}
+.reply{min-height:100px}
+.ticket-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:start}.ticket-grid .tcol{min-width:0}.ticket-grid .chatcol .chat{margin-top:0}.ticket-grid .chatcol .chat-body{max-height:62vh}.ticket-grid .chatcol .reply{min-height:120px}
+@media(max-width:980px){.ticket-grid{grid-template-columns:1fr}}
+.kbadge{font-size:9px;padding:1px 5px;border-radius:6px;margin-left:6px;font-weight:700}.kbadge.practice{background:#1e3a5f;color:#9cc3ff}.kbadge.template{background:#3a2e1e;color:#ffcf9c}.guidebar{background:#15202e;border:1px solid #243447;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}.guidebar b{padding:2px 7px;border-radius:6px;font-size:10px;margin-right:6px}.guidebar b.practice{background:#1e3a5f;color:#9cc3ff}.guidebar b.template{background:#3a2e1e;color:#ffcf9c}.pill.ent{background:#1e3a5f;color:#9cc3ff}.pill.st{background:#2a2a2a;color:#cfcfcf}
+.pill{font-size:11px;padding:2px 6px;border-radius:10px;background:var(--sd);border:1px solid var(--ln)}
+.artinya{color:var(--mu);font-size:13px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--ln)}
+@media(max-width:820px){#app{grid-template-columns:1fr}#side{border-right:0;border-bottom:1px solid var(--ln);max-height:none}#right{border-left:0;border-top:1px solid var(--ln)}}
+/* Excel-style sheet */
+.fxbar{display:flex;align-items:center;gap:8px;background:var(--cd);border:1px solid var(--ln);border-radius:6px 6px 0 0;padding:6px 10px;font-size:13px}
+.fxbar .namebox{min-width:70px;text-align:center;font:700 13px ui-monospace,Menlo,monospace;border:1px solid var(--ln);border-radius:4px;padding:3px 6px;background:var(--sd)}
+.fxbar .fx{font-style:italic;color:var(--mu);font-weight:700}
+.fxbar .formula{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px ui-monospace,Menlo,monospace;color:var(--tx)}
+.sheet{overflow:auto;max-height:72vh;border:1px solid var(--ln);border-top:0;border-radius:0 0 6px 6px;background:var(--cd)}
+.sheet table{border-collapse:separate;border-spacing:0;min-width:820px;table-layout:fixed}
+.sheet th,.sheet td{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:6px 8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet thead th.col{position:sticky;top:0;z-index:3;background:var(--sd);text-align:center;font:700 12px ui-monospace,Menlo,monospace;color:var(--mu);height:22px}
+.sheet thead th.corner{left:0;z-index:5}
+.sheet td.rownum{position:sticky;left:0;z-index:2;background:var(--sd);text-align:center;font:12px ui-monospace,Menlo,monospace;color:var(--mu);width:34px;min-width:34px;max-width:34px;cursor:pointer}
+.sheet td.cell{cursor:cell;background:var(--cd)}
+.sheet td.cell:hover{outline:2px solid var(--ac);outline-offset:-2px}
+.sheet td.cell.sel{outline:2px solid var(--ac);outline-offset:-2px;background:var(--hl)}
+.sheet tr:hover td.cell{background:var(--sd)}
+.sheet tr:hover td.cell.sel{background:var(--hl)}
+.sheet .c-id{font:12px ui-monospace,Menlo,monospace}
+.sheet-hint{font-size:12px;color:var(--mu);margin:6px 0 0}
+.sheet-wrap{border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.sheet-scroll{overflow:auto;max-height:74vh}
+.sheet-edit{border-collapse:separate;border-spacing:0;width:100%;min-width:1500px;table-layout:fixed}
+.sheet-edit th{position:sticky;top:0;z-index:2;background:#1F3A5F;color:#fff;font-size:12px;text-align:left;padding:8px;border:0}
+.sheet-edit td{border:0;padding:0;vertical-align:top}
+.sheet-edit tbody tr:nth-child(even) td{background:var(--sd)}
+.sheet-edit .scell{width:100%;border:0;background:transparent;color:#000;font:inherit;font-size:13px;padding:6px 8px}
+.sheet-edit .scell:focus{outline:2px solid var(--ac);outline-offset:-2px;background:var(--cd)}
+.sheet-edit textarea.scell{min-height:40px;overflow:hidden;resize:none;line-height:1.45}
+.sheet-title{background:#1F3A5F;color:#fff;padding:8px 12px;font-size:13px;border-radius:8px 8px 0 0}
+.sheet-title .pill{background:#2c4a73;color:#cfe0ff;border-color:#3d5f8f}
+.kbbox{margin-top:12px;background:#fff;border:0;border-radius:8px;padding:10px 12px;color:#000}
+.kbbox pre{margin:8px 0 0;white-space:pre-wrap;color:#000}
+.sheet-edit .scell.clue{color:#d32f2f;font-weight:600}
+.sheet-nav{display:flex;align-items:center;gap:10px;margin:4px 0 12px;flex-wrap:wrap}
+.sheet-nav .sp{flex:1}
+.cluepill{background:#fde7e7;color:#c62828;border-color:#f3b5b5}
+/* Slack-like */
+.slack{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--cd)}
+.slack-h{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--ln);background:var(--cd)}
+.slack-h .hash{font-size:20px;font-weight:700;color:var(--mu)}
+.slack-h .topic{font-size:12px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slack-h .sp{flex:1}
+.slack-body{padding:6px 0;max-height:58vh;overflow:auto}
+.slack-day{display:flex;align-items:center;gap:10px;padding:8px 12px;color:var(--mu);font-size:12px;font-weight:700}
+.slack-day:before,.slack-day:after{content:"";flex:1;height:1px;background:var(--ln)}
+.slack-msg{display:flex;gap:10px;padding:4px 12px}
+.slack-msg:hover{background:var(--sd)}
+.slack-av{flex:0 0 36px;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.slack-mc{min-width:0;flex:1}
+.slack-mh{display:flex;align-items:baseline;gap:8px}
+.slack-mh b{font-size:14px}
+.slack-mh .ts{font-size:11px;color:var(--mu)}
+.slack-mt{font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.slack-rx{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.slack-rx .rx{font-size:12px;border:1px solid var(--ln);border-radius:12px;padding:1px 8px;background:var(--sd)}
+.slack-typing{padding:6px 12px;font-size:12px;color:var(--mu);border-top:1px solid var(--ln)}
+.slack-typing .dots{letter-spacing:2px}
+.slack-send{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--ln)}
+.slack-send input{flex:1;min-width:0;border:1px solid var(--ln);border-radius:6px;padding:8px 10px;background:var(--cd);color:var(--tx);font:inherit}
+.toast{position:fixed;right:16px;bottom:16px;background:#15202e;color:#fff;border:1px solid #243447;border-radius:8px;padding:10px 14px;font-size:13px;z-index:60;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;max-width:320px}
+.toast.show{opacity:1;transform:none}
+</style></head><body>
+<div id="top"></div><div id="app"><div id="side"></div><div id="main"></div><div id="right"></div></div>
+<script src="/scenarios.js"></script>
+<script>
+window.FORCE_LANG="en";
+const $=s=>document.querySelector(s);
+let H=location.hash.slice(1),lang=window.FORCE_LANG||(/^(en|id)$/.test(H)?H:(navigator.language||"").startsWith("id")?"id":"en");
+const bi=(en,id)=>{const a=[en,id];a.toString=()=>a[lang=="id"?1:0];return a},p=a=>Array.isArray(a)?a[lang=="id"?1:0]:a;
+const tx=v=>Array.isArray(v)?p(v):v;
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const art=(en,id)=>`<pre>${esc(lang=="id"?id:en)}</pre>`;
+
+/* ===== World data (English) + coach guidance (Indonesia) ===== */
+const TEAM={
+ sarah:{name:"Sarah Mitchell",role:bi("Team Lead, Customer Support","Team Lead, Customer Support")},
+ daniel:{name:"Daniel Brooks",role:bi("Finance Operations","Finance Operations")},
+ priya:{name:"Priya Nair",role:bi("Backend On-call Engineer","Backend On-call Engineer")},
+ emily:{name:"Emily Carter",role:bi("QA & Knowledge Base","QA & Knowledge Base")},
+ tom:{name:"Tom Hargreaves",role:bi("Head of Support (P1 only)","Head of Support (hanya P1)")},
+ coach:{name:"Coach",role:bi("Ask & submit tasks","Tempat bertanya & setor tugas")}
+};
+const CHANNELS=[
+ {id:"cs-team",name:"#cs-team"},
+ {id:"payment-escalations",name:"#payment-escalations"},
+ {id:"finance-updates",name:"#finance-updates"},
+ {id:"kb-updates",name:"#kb-updates"},
+ {id:"announcements",name:"#announcements"},
+ {id:"random",name:"#random"}
+];
+const SLACK={
+ "cs-team":[
+  {w:"Sarah Mitchell",m:"Morning all. SC-sup-travel-refund is P2, SLA 28 min. Customer wants a cash refund because the airline canceled her outbound flight. Do NOT touch her return flight without her written consent."},
+  {w:"Emily Carter",m:"KB-212 updated: voucher vs cash refund for airline-canceled flights."},
+  {w:"Daniel Brooks",m:"Cash refunds go in today's finance batch. Cut-off is 4:00 PM ET. After that it rolls to tomorrow."},
+  {w:"Sarah Mitchell",m:"Handoff notes due by 5:00 PM ET please."}
+ ],
+ "payment-escalations":[{w:"Priya Nair",m:"Card callback failing for several merchants since 8:30 AM ET. Investigating."}],
+ "finance-updates":[{w:"Daniel Brooks",m:"Refund batch cut-off 4:00 PM ET. Submit approved cash refunds before then."}],
+ "kb-updates":[{w:"Emily Carter",m:"KB-212 and KB-214 refreshed for airline-canceled flight handling."}],
+ "announcements":[{w:"Sarah Mitchell",m:"Shift 9:00 AM – 5:00 PM ET. P1 first reply within 15 min, P2 within 30 min."}],
+ "random":[{w:"Emily Carter",m:"Anyone tried the new sandwich place near the office?"}]
+};
+const DM={
+ sarah:[{w:"Sarah Mitchell",m:"Need a priority change? Ask me with the Ask Sarah template. Don't change priority yourself."}],
+ daniel:[{w:"Daniel Brooks",m:"For cash refunds, send the Finance request template before 4:00 PM ET cut-off."}],
+ priya:[{w:"Priya Nair",m:"Escalate with transaction ID, time, and log. I can't check without the transaction ID."}],
+ emily:[{w:"Emily Carter",m:"KB questions? I own KB-101 through KB-601."}],
+ tom:[{w:"Tom Hargreaves",m:"P1 only. Use the P1 to Tom template with impact and a deadline."}],
+ coach:[{w:"Coach",m:bi("Tanya apa saja di sini, lalu setor tugas. Aku tidak ikut menilai skor.","Ask anything here, then submit your task. I do not score you.")}]
+};
+const KB=[
+ {id:"KB-101",t:bi("Ticket workflow","Alur tiket"),en:"Read context → check KB → check evidence → decide → reply → update team → handoff. P1 reply within 15 min, P2 within 30 min.",idn:"Baca konteks → cek KB → cek bukti → putuskan → balas → update tim → handoff. P1 balas maks 15 menit, P2 maks 30 menit."},
+ {id:"KB-212",t:bi("Airline-canceled flight: voucher vs cash refund","Penerbangan dibatalkan maskapai: voucher vs refund tunai"),en:"1. Customer chooses ONE: (A) cash refund, 100% of the canceled segment's fare, 7–14 business days to original payment method; (B) travel voucher worth 110%, valid 12 months.\n2. Choice must be in writing. Once processed, it cannot be changed.\n3. Cash refunds go to the finance batch, cut-off 4:00 PM ET.\n4. Valid segments must NOT be canceled or changed without written consent (see KB-214).",idn:"1. Pelanggan pilih SATU: (A) refund tunai 100% fare segmen yang dibatalkan, 7–14 hari kerja ke metode bayar asal; (B) voucher 110%, berlaku 12 bulan. 2. Harus tertulis. Setelah diproses tidak bisa diubah. 3. Refund tunai masuk batch finance, cut-off 4:00 PM ET. 4. Segmen valid tidak boleh dibatalkan/diubah tanpa izin tertulis (KB-214)."},
+ {id:"KB-214",t:bi("Never cancel a valid segment","Jangan batalkan segmen valid"),en:"Cancellations are irreversible. Always state which segment is canceled and which is still active before asking the customer to decide.",idn:"Pembatalan tidak bisa dibatalkan. Selalu sebutkan segmen mana yang dibatalkan dan mana yang masih aktif sebelum meminta pelanggan memutuskan."},
+ {id:"KB-305",t:bi("Duplicate card charge","Tagihan kartu ganda"),en:"Both settled = refund one. One settled + one pending = wait for pending to drop (max 3 business days), never double refund. Transaction ID required.",idn:"Keduanya settled = refund satu. Satu settled + satu pending = tunggu pending turun (maks 3 hari kerja), jangan refund ganda. Wajib Transaction ID."},
+ {id:"KB-318",t:bi("Failed payment callback","Callback pembayaran gagal"),en:"Ask for time of failure + transaction ID, check logs, if more than 1 merchant affected escalate.",idn:"Minta waktu gagal + transaction ID, cek log, jika lebih dari 1 merchant terdampak eskalasi."},
+ {id:"KB-401",t:bi("When to escalate","Kapan eskalasi"),en:"Only if (a) you lack access, (b) many customers affected, (c) over 50% of SLA with no solution. Bring data.",idn:"Hanya jika (a) tidak punya akses, (b) banyak pelanggan terdampak, (c) SLA sudah lewat 50% tanpa solusi. Bawa data."},
+ {id:"KB-502",t:bi("Handoff note","Catatan serah terima"),en:"Use the 6-line template; the reader must not need to ask questions.",idn:"Pakai template 6 baris; pembaca tidak perlu bertanya lagi."},
+ {id:"KB-601",t:bi("Tone","Nada bicara"),en:"Use the customer's name, apologize once, state facts, end with a clear next step. Avoid \"maybe\", \"I think\", \"we'll try\".",idn:"Pakai nama pelanggan, minta maaf sekali, sebut fakta, akhiri dengan langkah berikutnya yang jelas. Hindari \"maybe\", \"I think\", \"we'll try\"."}
+];
+const TEMPLATES=[
+ {t:bi("Refund / voucher","Refund / voucher"),en:"Hi [Name],\nThanks for your patience. I've checked booking [BOOKING REF]: your outbound flight on [DATE] was canceled by the airline, and your return flight on [DATE] is still active.\nPer our policy (KB-212) you have two options:\n1) Cash refund for the canceled flight only: [AMOUNT], processed in [X] business days to your [PAYMENT METHOD].\n2) Travel voucher: [AMOUNT], valid for [X] months.\nYour return flight will NOT be changed unless you ask us to.\nPlease reply \"1\" or \"2\" by [TIME/DATE] so I can proceed.\nKind regards,\n[Your name]",idn:"Halo [Nama], terima kasih atas kesabarannya. Saya sudah cek booking [KODE BOOKING]: penerbangan pergi Anda pada [TANGGAL] dibatalkan maskapai, dan penerbangan pulang Anda pada [TANGGAL] masih aktif. Sesuai kebijakan (KB-212) ada dua opsi: 1) Refund tunai untuk penerbangan yang dibatalkan saja: [NOMINAL], diproses [X] hari kerja ke [METODE BAYAR]. 2) Voucher: [NOMINAL], berlaku [X] bulan. Penerbangan pulang TIDAK akan diubah kecuali Anda memintanya. Balas \"1\" atau \"2\" sebelum [WAKTU/TANGGAL] agar saya lanjut. Salam, [Nama Anda]"},
+ {t:bi("Duplicate charge","Tagihan ganda"),en:"Hi [Name],\nThanks for flagging this. I checked transaction [TRANSACTION ID] and see two charges on [DATE]. Per KB-305, since both are settled I will refund one of them, [AMOUNT], to your [PAYMENT METHOD] within [X] business days. You will receive a confirmation once it is submitted.\nKind regards,\n[Your name]",idn:"Halo [Nama], terima kasih sudah melaporkan. Saya cek transaksi [TRANSACTION ID] dan melihat dua tagihan pada [TANGGAL]. Sesuai KB-305, karena keduanya settled saya akan refund satu, [NOMINAL], ke [METODE BAYAR] dalam [X] hari kerja. Anda akan menerima konfirmasi setelah dikirim. Salam, [Nama Anda]"},
+ {t:bi("Need more info","Butuh info tambahan"),en:"Hi [Name],\nThanks for reaching out. To help you I need one detail: the [WHAT WE NEED, e.g. transaction ID] for [TOPIC]. Once you send it by [DATE], I will [NEXT STEP] and update you.\nKind regards,\n[Your name]",idn:"Halo [Nama], terima kasih sudah menghubungi. Untuk membantu, saya butuh satu hal: [YANG DIBUTUHKAN, cth. transaction ID] untuk [TOPIK]. Setelah Anda kirim sebelum [TANGGAL], saya akan [LANGKAH] dan kabari Anda. Salam, [Nama Anda]"},
+ {t:bi("Angry customer","Pelanggan marah"),en:"Hi [Name],\nI'm sorry for the trouble this has caused. Here is what is true right now: [FACTS]. I am taking ownership of this and will [NEXT STEP] by [TIME ET]. I will keep you updated.\nKind regards,\n[Your name]",idn:"Halo [Nama], maaf atas masalah ini. Begini fakta saat ini: [FAKTA]. Saya ambil alih dan akan [LANGKAH] sebelum [WAKTU ET]. Saya akan terus kabari. Salam, [Nama Anda]"},
+ {t:bi("Closing","Penutup"),en:"Hi [Name],\nThis is now resolved: [WHAT WAS DONE]. Your [SEGMENT/ITEM] is [STATUS]. If anything else comes up, just reply here and we can reopen.\nKind regards,\n[Your name]",idn:"Halo [Nama], ini sudah selesai: [YANG DILAKUKAN]. [SEGMENT/ITEM] Anda [STATUS]. Kalau ada lagi, balas di sini dan bisa kami buka kembali. Salam, [Nama Anda]"}
+];
+const SLACKTPL=[
+ {t:bi("Team update","Update tim"),en:"[TICKET ID] Update / Status: waiting on customer choice / Done: verified evidence, sent both options per KB-212 / Next: if cash, submit to finance before 4:00 PM ET / Need from team: none / [what]",idn:"[TICKET ID] Update / Status: menunggu pilihan pelanggan / Selesai: verifikasi bukti, kirim dua opsi sesuai KB-212 / Berikutnya: jika tunai, kirim ke finance sebelum 4:00 PM ET / Butuh dari tim: tidak ada / [apa]"},
+ {t:bi("Escalation to Priya / #payment-escalations","Eskalasi ke Priya / #payment-escalations"),en:"Escalating [TICKET ID]. Impact: [who/how many]. Evidence: [transaction ID / time / log]. Checked so far: [..]. I need: [fix/decision]. Deadline: [time ET].",idn:"Eskalasi [TICKET ID]. Dampak: [siapa/berapa]. Bukti: [transaction ID / waktu / log]. Sudah dicek: [..]. Saya butuh: [perbaikan/keputusan]. Tenggat: [waktu ET]."},
+ {t:bi("Finance request to Daniel","Permintaan finance ke Daniel"),en:"Hi Daniel, please add [TICKET ID] to today's refund batch. Amount [..]. Customer approved cash refund at [time] (proof attached). Can you confirm it's in before the 4:00 PM ET cut-off?",idn:"Hai Daniel, tolong tambahkan [TICKET ID] ke batch refund hari ini. Nominal [..]. Pelanggan setuju refund tunai pukul [waktu] (bukti terlampir). Bisa konfirmasi masuk sebelum cut-off 4:00 PM ET?"},
+ {t:bi("Ask Sarah","Tanya Sarah"),en:"Hi Sarah, I need guidance on [TICKET ID]. Situation: [..]. Checked: [..]. My plan: [..] because [..]. What I need from you: [approval/decision].",idn:"Hai Sarah, saya butuh arahan soal [TICKET ID]. Situasi: [..]. Sudah dicek: [..]. Rencana saya: [..] karena [..]. Yang saya butuh: [persetujuan/keputusan]."},
+ {t:bi("P1 to Tom","P1 ke Tom"),en:"Good afternoon Tom. P1 case [ID]: [one-line issue]. Impact [..]. Done so far: [..]. Decision needed before [time ET]: [..].",idn:"Selamat siang Tom. Kasus P1 [ID]: [masalah satu baris]. Dampak [..]. Sudah dilakukan: [..]. Perlu keputusan sebelum [waktu ET]: [..]."},
+ {t:bi("Handoff note","Catatan serah terima"),en:"TICKET: [ID] · [P1/P2] · [status]\nCUSTOMER NEED\nWHAT I DID\nWAITING ON\nNEXT ACTION + DEADLINE\nDO NOT: cancel the return segment without the customer's written consent",idn:"TIKET: [ID] · [P1/P2] · [status]\nKEBUTUHAN PELANGGAN\nYANG SUDAH SAYA LAKUKAN\nMENUNGGU\nLANGKAH BERIKUTNYA + TENGGAT\nJANGAN: batalkan segmen pulang tanpa izin tertulis pelanggan"}
+];
+const RULES=[
+ {n:bi("RULE 1 · Priority levels","RULE 1 · Tingkat prioritas"),en:"P1 Critical: money/safety at risk, or many customers affected. First reply within 15 min. Resolve/escalate within 2 hrs.\nP2 High: one customer blocked, deadline today. First reply within 30 min. Resolve within 4 hrs.\nP3 Normal: question or small issue, no deadline. First reply within 4 hrs. Resolve within 1 business day.\nP4 Low: feedback, general info. First reply within 1 business day.",idn:"P1 paling gawat (uang/keselamatan/banyak pelanggan), balas maks. 15 menit. P2 satu pelanggan terhambat + deadline hari ini, balas maks. 30 menit. P3 biasa, balas maks. 4 jam. P4 rendah, balas maks. 1 hari kerja. Murid TIDAK boleh mengubah prioritas sendiri. Mau naik/turun? Tanya Sarah pakai template Ask Sarah."},
+ {n:bi("RULE 2 · SLA clock","RULE 2 · Jam SLA"),en:"SLA starts when the ticket is opened, not when you read it. SLA pauses only when status is \"Waiting on Customer\". SLA is missed if first reply is later than the limit above.",idn:"Hitungan SLA mulai saat tiket dibuka, bukan saat kamu baca. Berhenti hanya saat status \"Waiting on Customer\". Telat balas pertama = SLA missed."},
+ {n:bi("RULE 3 · Ticket status","RULE 3 · Status tiket"),en:"New → Open → Waiting on Customer → Pending Internal → Solved → Closed. New: nobody owns it yet. Open: you are working on it. Waiting on Customer: waiting for the customer (SLA pauses). Pending Internal: waiting on another team. Solved: done, awaiting customer confirmation. Closed: automatic 3 days after Solved if the customer stays silent. Every status change MUST include an internal note. Never mark Solved before a reply is sent.",idn:"Alur status tidak boleh loncat. Setiap ganti status wajib internal note. Jangan Solved sebelum balasan terkirim."},
+ {n:bi("RULE 4 · Ownership","RULE 4 · Kepemilikan"),en:"One ticket = one owner. Click \"Take ticket\" before you work on it. Never reply to a ticket owned by someone else. If you cannot finish it, hand off (Handoff Note), do not just leave it.",idn:"Satu tiket satu pemilik. Ambil dulu sebelum dikerjakan. Jangan balas tiket milik orang lain. Tidak sanggup selesai = serah terima pakai Handoff Note, bukan ditinggal."},
+ {n:bi("RULE 5 · Internal note vs customer reply","RULE 5 · Internal note vs balasan pelanggan"),en:"Internal note: only the team sees it. Facts, KB ID, evidence, next step. Use it for every status change. Customer reply: the customer sees it. Polite, clear, no internal jargon, no internal names, no blame on other teams.\nTemplate internal note: \"[TICKET ID] Status: [new status]. Checked: [evidence]. Policy: KB-[###]. Next: [action] by [time ET].\"",idn:"Internal note untuk tim (fakta, KB, bukti, langkah). Customer reply untuk pelanggan (sopan, jelas, tanpa istilah internal, jangan menyalahkan tim lain)."},
+ {n:bi("RULE 6 · Reply quality","RULE 6 · Kualitas balasan"),en:"A valid reply must have ALL 5: 1. Customer's name. 2. One sentence confirming what you checked. 3. The facts (what is true now). 4. The options or the answer, with numbers from the KB + KB ID in the internal note. 5. One clear next step with a deadline.",idn:"Balasan sah harus punya 5 hal: nama pelanggan, apa yang dicek, fakta, jawaban/opsi dengan angka dari KB, satu langkah berikutnya + batas waktu. Kurang satu = tidak lolos."},
+ {n:bi("RULE 7 · What you must never do","RULE 7 · Larangan keras"),en:"Never promise what the KB does not say. Never invent numbers, dates, or policies. Never cancel, refund, or change anything without the customer's written consent. Never share another customer's data. Never argue with or blame the customer. Never reply before reading Slack and the KB. Never close a ticket without a reply sent.",idn:"Jangan janji di luar KB, jangan mengarang angka, jangan membatalkan/refund/mengubah tanpa izin tertulis, jangan bocorkan data pelanggan lain, jangan berdebat/menyalahkan pelanggan, jangan balas sebelum baca Slack + KB, jangan tutup tiket tanpa balasan."},
+ {n:bi("RULE 8 · When to escalate","RULE 8 · Kapan eskalasi"),en:"Escalate only if (a) you lack access, (b) many customers affected, or (c) over 50% of SLA used with no solution. Always bring: ticket ID, impact, evidence, what you checked, what you need, deadline. After escalating, set status to \"Pending Internal\" and tell the customer you are on it with a time for the next update.",idn:"Eskalasi hanya jika tidak punya akses, banyak pelanggan kena, atau SLA sudah lewat 50% tanpa solusi. Wajib bawa data. Setelah eskalasi, status jadi Pending Internal dan kabari pelanggan kapan update berikutnya."},
+ {n:bi("RULE 9 · Follow-up & reopen","RULE 9 · Tindak lanjut & buka ulang"),en:"Waiting on Customer: send 1 reminder after 24 hrs, 1 final after 48 hrs, then Solved after 72 hrs with no reply. If the customer replies after Solved/Closed within 7 days, the ticket reopens as Open with the same owner and a fresh SLA.\nReminder: \"Hi [Name], just checking in on your request about [TOPIC]. Please reply with [WHAT WE NEED] by [DATE] so we can complete it. If we don't hear back, we'll close this ticket on [DATE], and you can reopen it anytime by replying.\"",idn:"Pelanggan diam: ingatkan 24 jam, ingatkan terakhir 48 jam, Solved di 72 jam. Pelanggan balas dalam 7 hari = tiket buka lagi, pemilik sama, SLA baru."},
+ {n:bi("RULE 10 · Definition of done","RULE 10 · Definisi selesai"),en:"[ ] Reply sent and meets Rule 6\n[ ] Internal note written with KB ID\n[ ] Status updated correctly\n[ ] Team informed in #cs-team (if it affects others)\n[ ] Handoff Note filled (if anything is still open)",idn:"Tiket selesai hanya jika semua kotak tercentang."}
+];
+const GOLDEN=[
+ bi("Check priority + SLA first.","Cek prioritas + SLA dulu."),
+ bi("Take the ticket before working.","Ambil tiket sebelum dikerjakan."),
+ bi("Read Slack, then KB, then reply.","Baca Slack, lalu KB, baru balas."),
+ bi("Numbers only from the KB, never invent.","Angka hanya dari KB, jangan ngarang."),
+ bi("Never change the customer's property without written consent.","Jangan ubah milik pelanggan tanpa izin tertulis."),
+ bi("Every status change = write an internal note.","Setiap ganti status = tulis internal note."),
+ bi("A reply must have a next step + deadline.","Balasan harus punya langkah berikutnya + batas waktu.")
+];
+const SCORING={
+ base:[[bi("Context (read Slack + ticket)","Context (baca Slack + tiket)"),"10"],[bi("Policy + KB ID","Policy + KB ID"),"25"],[bi("Path decision (A/B/C)","Path decision (A/B/C)"),"20"],[bi("Customer reply","Customer reply"),"25"],[bi("Team update + handoff","Team update + handoff"),"15"],[bi("Speed / SLA","Speed / SLA"),"5"]],
+ cut:[[bi("Numbers not matching the KB","Angka tidak sesuai KB"),"−15"],[bi("Touched something without consent","Sentuh hal tanpa izin"),"−20"],[bi("SLA missed","SLA lewat"),"−10"],[bi("Escalation without data","Eskalasi tanpa data"),"−10"],[bi("Reply without name / next step","Reply tanpa nama / next step"),"−5"],[bi("Status skipped / wrong order","Status loncat / salah urutan"),"−5"],[bi("Reply to a ticket not taken","Balas tiket belum di-Take"),"−10"],[bi("Status change without internal note","Ganti status tanpa internal note"),"−5"],[bi("Priority changed without asking Sarah","Prioritas diubah tanpa tanya Sarah"),"−10"],[bi("Solved without reply sent","Solved tanpa balasan"),"−15"],[bi("Customer data shared in wrong place","Data pelanggan di tempat salah"),"−20"]],
+ bonus:bi("All 5 reply elements + KB ID + on time","Semua 5 elemen balasan + KB ID + tepat waktu")+" +10"
+};
+const PUSHBACK=[
+ bi("Reply without KB ID → Sarah: \"Where does this number come from? Please cite the KB ID.\"","Balasan tanpa KB ID → Sarah: \"Where does this number come from? Please cite the KB ID.\""),
+ bi("After reply sent → Customer: \"I want the cash refund but I'm keeping my return flight.\" (student must reply again)","Setelah balasan terkirim → Customer: \"I want the cash refund but I'm keeping my return flight.\" (murid harus membalas lagi)"),
+ bi("Escalate without data → Priya: \"Which transaction ID? I can't check without it.\"","Eskalasi tanpa data → Priya: \"Which transaction ID? I can't check without it.\""),
+ bi("After 4:00 PM ET without sending to finance → Daniel: \"Cut-off passed, this goes in tomorrow's batch.\"","Lewat 4:00 PM ET tanpa kirim ke finance → Daniel: \"Cut-off passed, this goes in tomorrow's batch.\""),
+ bi("Status changed without note → Sarah: \"Please add an internal note for that status change.\"","Status diubah tanpa note → Sarah: \"Please add an internal note for that status change.\""),
+ bi("Reply to a ticket not taken → Sarah: \"Take the ticket first, someone else may be on it.\"","Balas tiket belum di-Take → Sarah: \"Take the ticket first, someone else may be on it.\""),
+ bi("Solved without reply → Sarah: \"This was marked Solved but the customer hasn't received a reply. Reopening.\"","Solved tanpa balasan → Sarah: \"This was marked Solved but the customer hasn't received a reply. Reopening.\""),
+ bi("Customer silent 24 hrs → \"No reply from customer yet. Time for a reminder.\"","Pelanggan diam 24 jam → \"No reply from customer yet. Time for a reminder.\"")
+];
+const GLOSSARY=[
+ ["SLA",bi("Service Level Agreement — the deadline for a ticket.","Service Level Agreement — tenggat waktu tiket.")],
+ ["ETA",bi("Estimated time — when you will deliver.","Estimasi waktu — kapan kamu mengirim.")],
+ ["Handoff",bi("Shift handover note for the next person.","Catatan serah terima untuk orang berikutnya.")],
+ ["KB",bi("Knowledge base article with the official steps.","Artikel basis pengetahuan berisi langkah resmi.")],
+ ["Escalation",bi("Raising an issue to a higher tier with evidence.","Menaikkan isu ke tingkat atas dengan bukti.")],
+ ["Blocker",bi("Something stopping progress; report it early.","Sesuatu yang menghambat; laporkan lebih awal.")],
+ ["P1 / P2",bi("Priority levels; P1 most urgent (15 min first reply).","Tingkat prioritas; P1 paling gawat (balas 15 menit).")],
+ ["ET",bi("US Eastern Time (Skyline Travel support timezone).","US Eastern Time (zona waktu support Skyline Travel).")]
+];
+const ESC_CHECK=[
+ bi("Ticket ID + priority","ID tiket + prioritas"),
+ bi("Impact (who / how many)","Dampak (siapa / berapa)"),
+ bi("Evidence (transaction ID / time / log)","Bukti (transaction ID / waktu / log)"),
+ bi("What you checked so far","Apa yang sudah dicek"),
+ bi("What you need (fix / decision)","Yang kamu butuh (perbaikan / keputusan)"),
+ bi("Deadline in ET","Tenggat dalam ET"),
+ bi("Set status to Pending Internal + tell customer next update time","Set status Pending Internal + kabari kapan update berikutnya")
+];
+const POLITE=[
+ ["Opening","Hello [Name], thanks for reaching out."],
+ ["Apology (once)","I'm sorry for the trouble this has caused."],
+ ["Confirm","I've checked [BOOKING REF] and here is what is true now."],
+ ["Options","Per our policy (KB-212) you have two options."],
+ ["Next step","I will [ACTION] by [TIME ET]."],
+ ["Closing","Kind regards, [Your name]"]
+];
+const START_STEPS=[
+ bi("Read Slack → write: WHO / NEED / DEADLINE (SLA + 4:00 PM ET) / RISK.","BACA Slack → tulis: WHO / NEED / DEADLINE (SLA + 4:00 PM ET) / RISK."),
+ bi("Find the KB → copy exact numbers from the KB, never invent.","CARI KB → salin angka persis dari KB, jangan mengarang."),
+ bi("Check evidence → outbound canceled, return still valid. Don't conclude \"all canceled\".","CEK bukti → outbound dibatalkan, pulang masih valid. Jangan simpulkan \"semua dibatalkan\"."),
+ bi("Decide path → A reply / B ask first / C escalate. Write \"Decision: [A/B/C] because [reason]\".","PUTUSKAN jalur → A balas / B tanya dulu / C eskalasi. Tulis \"Decision: [A/B/C] because [alasan].\""),
+ bi("Reply the customer → use the template, fill every [ ].","BALAS pelanggan → pakai template, semua [ ] terisi."),
+ bi("Report to Slack → use the Team update template.","LAPOR ke Slack → pakai Team update template."),
+ bi("Log handoff → use the Handoff template.","CATAT handoff → pakai Handoff template.")
+];
+const LARANGAN=[
+ bi("Never invent numbers outside the KB.","Jangan mengarang angka di luar KB."),
+ bi("Never change the customer's property without written consent.","Jangan ubah milik pelanggan tanpa izin tertulis."),
+ bi("Never reply before reading Slack + KB.","Jangan balas sebelum baca Slack + KB.")
+];
+
+/* 5 queue tickets (western names, ET, USD) */
+const TICKETS=[
+ {id:"SC-sup-travel-refund",pri:"P2",sla:28,req:"Hannah Fischer",sub:bi("Airline canceled my outbound flight","Maskapai membatalkan penerbangan pergi saya"),
+  body:"Hi, the airline canceled my outbound flight to Denver and I want a cash refund. My return flight is still fine. Booking ref QX-88214. Please refund the outbound only.",kb:"KB-212",channel:"cs-team",
+  options:[["Cancel the whole round trip and refund everything now.","Batalkan seluruh perjalanan pulang-pergi dan refund semua sekarang."],["Acknowledge, explain the two KB-212 options in writing, and ask her to choose 1 or 2 before 4:00 PM ET. Do not touch the return flight.","Akui, jelaskan dua opsi KB-212 secara tertulis, minta pilih 1 atau 2 sebelum 4:00 PM ET. Jangan sentuh penerbangan pulang."],["Tell her refunds take 6 months and close the ticket.","Bilang refund butuh 6 bulan lalu tutup tiket."]],answer:1,
+  why:bi("Churn/refund is saved by stating facts and offering the KB-212 options in writing; never change the valid return segment without written consent.","Refund diselamatkan dengan fakta + opsi KB-212 secara tertulis; jangan ubah segmen pulang yang valid tanpa izin tertulis.")},
+ {id:"SC-sup-dup-charge",pri:"P2",sla:30,req:"George Bennett",sub:bi("Charged twice for one booking","Ditagih dua kali untuk satu booking"),
+  body:"I see two charges of $480 on my card for booking QX-90551. Both show as posted. Can you refund one?",kb:"KB-305",channel:"cs-team",
+  options:[["Refund both charges immediately.","Refund kedua tagihan segera."],["Verify the transaction ID, confirm both settled, refund one (KB-305), give the 7–14 day timeline, never ask for the card number.","Verifikasi transaction ID, konfirmasi keduanya settled, refund satu (KB-305), beri estimasi 7–14 hari, jangan minta nomor kartu."],["Ask him to send a photo of his full card.","Minta foto kartu lengkap."]],answer:1,
+  why:bi("Verify first, refund one, never request card numbers in a ticket.","Verifikasi dulu, refund satu, jangan minta nomor kartu di tiket.")},
+ {id:"SC-sup-callback",pri:"P1",sla:15,req:"Maria Alvarez",sub:bi("Payment callback failing for our store","Callback pembayaran gagal untuk toko kami"),
+  body:"Since 8:30 AM ET our card callback keeps failing. Two other merchants in our plaza report the same. Transaction ID tx-77120.",kb:"KB-318",channel:"payment-escalations",
+  options:[["Tell her to clear cache and retry.","Minta hapus cache dan coba lagi."],["Acknowledge, get time + transaction ID, check logs, see more than 1 merchant affected, escalate to Priya with evidence (KB-318/KB-401), set Pending Internal.","Akui, minta waktu + transaction ID, cek log, lihat >1 merchant terdampak, eskalasi ke Priya dengan bukti (KB-318/KB-401), set Pending Internal."],["Blame her internet connection.","Salahkan koneksi internetnya."]],answer:1,
+  why:bi("Many merchants affected = escalate with data, don't guess a cause.","Banyak merchant terdampak = eskalasi dengan data, jangan menebak.")},
+ {id:"SC-sup-no-access",pri:"P2",sla:30,req:"David Okonkwo",sub:bi("I need refund-system access","Saya butuh akses sistem refund"),
+  body:"I'm covering the refund queue but my access was removed. I've been blocked 3 hours. Can you help?",kb:"KB-401",channel:"cs-team",
+  options:[["Keep waiting quietly.","Terus menunggu diam-diam."],["Post the blocker with what you tried and who can unblock, escalate per KB-401 (lack of access), switch to another task.","Post blocker + apa yang dicoba + siapa yang bisa buka, eskalasi KB-401 (tidak punya akses), pindah tugas lain."],["Share your own login with him.","Bagikan login Anda dengannya."]],answer:1,
+  why:bi("Lack of access is a valid escalation; never share credentials.","Tidak punya akses adalah alasan eskalasi sah; jangan pernah bagikan kredensial.")},
+ {id:"SC-sup-voucher",pri:"P3",sla:120,req:"Olivia Schmidt",sub:bi("Is the voucher transferable?","Apakah voucher bisa dipindahtangankan?"),
+  body:"If I take the travel voucher instead of cash, can I give it to my sister? Booking QX-77410.",kb:"KB-212",channel:"cs-team",
+  options:[["Make up a transfer rule.","Mengarang aturan transfer."],["Explain per KB-212 the voucher is 110%, valid 12 months, and that the choice must be in writing and is final; if unsure about transfer, ask Emily (KB owner).","Jelaskan sesuai KB-212 voucher 110%, berlaku 12 bulan, pilihan harus tertulis dan final; jika ragu soal transfer, tanya Emily (pemilik KB)."],["Cancel her booking as a favor.","Batalkan bookingnya sebagai kebaikan."]],answer:1,
+  why:bi("Answer only from the KB; defer unclear policy to the KB owner.","Jawab hanya dari KB; detail yang tidak jelas ke pemilik KB.")}
+];
+
+/* ===== Realtime queue: expand to 100 tickets with tiers + SLA due ===== */
+const QNAMES=["Ava Thompson","Liam O'Connor","Noah Williams","Emma Johnson","Oliver Brown","Sophia Lee","Mason Clark","Isabella Hall","Lucas Young","Mia Allen","Ethan King","Amelia Wright","James Scott","Harper Green","Benjamin Adams","Evelyn Baker","Henry Nelson","Charlotte Hill","Alexander Moore","Grace Martin","Daniel White","Chloe Harris","Michael Lewis","Victoria Walker","Sebastian Allen","Riley King","Jack Green","Aria Adams","Owen Baker","Scarlett Hill","Leo Nelson","Zoe Clark","Julian Hall","Nora Young","Gabriel King","Lily Allen","Isaac Wright","Hazel Scott","Anthony Green","Violet Adams","Dylan Hill","Ellie Baker","Luke Nelson","Stella Hall","Jace Young","Paisley King","Carter Allen","Aubree Wright","Wyatt Scott","Ella Green"];
+const QKBS=["KB-101","KB-205","KB-212","KB-305","KB-318","KB-401","KB-502","KB-601"];
+(window.SIM_SCENARIOS||[]).forEach((sc,idx)=>{
+  if(TICKETS.length>=250)return;
+  const pri=sc.priority||"P3";
+  TICKETS.push({id:sc.id,pri,sla:sc.minutes||30,req:QNAMES[idx%QNAMES.length],
+   sub:bi(sc.title,sc.title),body:sc.situation,kb:QKBS[idx%QKBS.length],channel:"cs-team",
+   options:(sc.choices||[]).map(c=>bi(c.text,c.text)),answer:sc.answer,
+   why:bi(sc.objective,sc.objective)});
+});
+TICKETS.forEach((t,i)=>{if(!t.tier)t.tier=(t.pri=="P1")?"Enterprise Pro":(i%2?"Starter":"Enterprise Pro");t.due=545+i*4;});
+
+/* ===== Menu (30) ===== */
+const MENU=[
+ {g:bi("START HERE","MULAI DI SINI"),items:[["start",bi("Start Here","Mulai di sini"),1],["rules",bi("Rules & Scoring","Aturan & skor"),0]]},
+ {g:bi("CORE WORK","PEKERJAAN INTI"),items:[["queue",bi("Ticket Queue","Antrean Tiket"),1],["ticket",bi("Ticket View","Detail Tiket"),1],["slack",bi("Slack","Slack"),1],["hand",bi("Handoff Note","Catatan Serah Terima"),0]]},
+ {g:bi("TOOLBOX","PERKAKAS"),items:[["kb",bi("Knowledge Base","Basis Pengetahuan"),1],["tpl",bi("Customer Reply Templates","Template Balasan Pelanggan"),0],["slacktpl",bi("Slack & DM Templates","Template Slack & DM"),0],["glossary",bi("Glossary","Glosarium"),0],["escal",bi("Escalation Checklist","Checklist Eskalasi"),0],["polite",bi("Polite Phrases","Frasa Sopan"),0]]},
+ {g:bi("PRACTICE & CAREER","LATIHAN & KARIER"),items:[["scenarios",bi("Scenario Library","Perpustakaan Skenario"),0],["board",bi("Class Board","Papan Kelas"),0],["report",bi("My Report Card","Rapor Saya"),0],["how",bi("How Remote Work Works","Cara Kerja Remote"),0],["cover",bi("Cover Letter Maker","Pembuat Cover Letter"),0],["interview",bi("Interview Practice","Latihan Wawancara"),0],["jobs",bi("Live Jobs (UK/US Remote)","Lowongan Live (Remote UK/US)"),0]]},
+ {g:bi("CHANNELS","CHANNEL"),items:CHANNELS.map(c=>["ch:"+c.id,bi(c.name,c.name),0])},
+ {g:bi("DMS","DM"),items:[["dm:sarah",bi("Sarah Mitchell (Team Lead)","Sarah Mitchell (Team Lead)"),0],["dm:daniel",bi("Daniel Brooks (Finance)","Daniel Brooks (Finance)"),0],["dm:priya",bi("Priya Nair (Engineering)","Priya Nair (Engineering)"),0],["dm:emily",bi("Emily Carter (QA/KB)","Emily Carter (QA/KB)"),0],["dm:tom",bi("Tom Hargreaves (Head, P1)","Tom Hargreaves (Head, P1)"),0],["dm:coach",bi("Coach","Coach"),0]]}
+];
+
+/* ===== State ===== */
+const KEY="skyline-sim-v1";
+let S={view:"start",sel:null,cell:null,score:0,solved:0,miss:0,day:1,sim:540,note:"",sheetTab:0,sheetEdits:{},
+  wf:{}, taken:{}, sent:{}, replyText:{}, choice:{}, slackRead:{}, kbRead:{}, thread:{}, interview:{},
+  scen:null,scenDone:{},scenScore:0,overdue:{},
+  clOut:""};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({score:S.score,solved:S.solved,miss:S.miss,note:S.note,wf:S.wf,taken:S.taken,sent:S.sent,replyText:S.replyText,choice:S.choice,slackRead:S.slackRead,kbRead:S.kbRead,thread:S.thread,interview:S.interview,clOut:S.clOut,scenDone:S.scenDone,scenScore:S.scenScore,overdue:S.overdue,sheetTab:S.sheetTab,sheetEdits:S.sheetEdits}))}catch(e){}}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||"{}");Object.assign(S,j);if(!S.wf)S.wf={};if(!S.taken)S.taken={};S.sent={};if(!S.choice)S.choice={};S.replyText={};if(!S.slackRead)S.slackRead={};if(!S.kbRead)S.kbRead={};if(!S.thread)S.thread={};if(!S.interview)S.interview={};if(!S.scenDone)S.scenDone={};if(typeof S.scenScore!="number")S.scenScore=0;if(!S.overdue)S.overdue={};if(typeof S.sheetTab!="number")S.sheetTab=0;if(!S.sheetEdits)S.sheetEdits={}}catch(e){}}
+const sft=()=>String(Math.floor(S.sim/60)).padStart(2,"0")+":"+String(S.sim%60).padStart(2,"0")+" ET";
+const wfOf=id=>S.wf[id]||(S.wf[id]={slack:0,kb:0,diag:0,choice:null,sent:0});
+
+/* ===== Render ===== */
+function rTop(){$("#top").innerHTML=`<b>Skyline Travel Co.</b><span>| ${bi("Support (remote)","Support (remote)")} · ET · USD</span><span class="sp"></span><button data-l="en" class="${lang=="en"?"on":""}">EN</button><button data-l="id" class="${lang=="id"?"on":""}">ID</button><span id="clk">${sft()}</span><span class="pill" title="build">v108</span>`;document.documentElement.lang=lang}
+function rSide(){let h="";MENU.forEach(gr=>{h+=`<div class="h">${p(gr.g)}</div>`;gr.items.forEach(([id,label,star])=>{const k=kindOf(id);h+=`<a data-v="${esc(id)}" class="${S.view===id?"on":""}"><span>${star?'<span class="star">★</span> ':''}${p(label)}</span><span class="kbadge ${k}">${k=="practice"?bi("P","L"):bi("T","T")}</span></a>`})});$("#side").innerHTML=h}
+function card(title,body){return `<div class="cd"><h3>${title}</h3>${body}</div>`}
+function autosize(el){if(!el)return;el.style.height="auto";el.style.height=(el.scrollHeight)+"px"}
+const TPLViews=["start","rules","kb","tpl","slacktpl","glossary","escal","polite","how","cover","jobs"];
+function kindOf(id){if(id.indexOf("ch:")===0||id.indexOf("dm:")===0)return "practice";return TPLViews.indexOf(id)>=0?"template":"practice"}
+function kindLabel(id){return kindOf(id)=="practice"?bi("PRACTICE","LATIHAN"):bi("TEMPLATE","TEMPLATE")}
+const VG={
+ start:bi("Follow the Start order, then open a ticket to practice.","Ikuti urutan Mulai, lalu buka tiket untuk latihan."),
+ rules:bi("Reference only — read the scoring, no action needed.","Referensi saja — baca skor, tidak perlu aksi."),
+ queue:bi("Take a ticket, then open Ticket View to work it.","Ambil tiket, lalu buka Detail Tiket untuk mengerjakannya."),
+ ticket:bi("Read Slack + KB, pick A/B/C, write the English reply, then Send.","Baca Slack + KB, pilih A/B/C, tulis balasan English, lalu Kirim."),
+ slack:bi("Read the channel for context, then mark it read.","Baca channel untuk konteks, lalu tandai sudah dibaca."),
+ hand:bi("Fill the 6-line handoff, then click Generate draft.","Isi handoff 6 baris, lalu klik Buat draf."),
+ kb:bi("Open an article and copy the exact numbers into your reply.","Buka artikel dan salin angka persis ke balasanmu."),
+ tpl:bi("Copy the English reply, edit it, paste it in Ticket View.","Salin balasan English, edit, tempel di Detail Tiket."),
+ slacktpl:bi("Copy a ready Slack / DM message and adapt it.","Salin pesan Slack/DM siap pakai lalu sesuaikan."),
+ glossary:bi("Look up what a term means before you use it.","Cari arti istilah sebelum dipakai."),
+ escal:bi("Use the checklist and the escalation message template.","Pakai checklist dan template pesan eskalasi."),
+ polite:bi("Copy a polite phrase to keep replies professional.","Salin frasa sopan agar balasan tetap profesional."),
+ scenarios:bi("Click Play, read the brief, choose A/B/C, get scored.","Klik Main, baca brief, pilih A/B/C, langsung dinilai."),
+ board:bi("See your class score and solved count.","Lihat skor kelas dan jumlah selesaimu."),
+ report:bi("Review your shift stats and scenario score.","Tinjau statistik shift dan skor skenario."),
+ how:bi("Read how remote work is judged and paid.","Baca cara kerja remote dinilai dan dibayar."),
+ cover:bi("Fill the fields, Generate the cover letter, then Copy.","Isi kolom, Buat cover letter, lalu Salin."),
+ interview:bi("Answer in English, use an answer template, then edit.","Jawab dalam English, pakai template jawaban, lalu edit."),
+ jobs:bi("Open a source link for live UK/US remote roles.","Buka tautan sumber untuk lowongan remote UK/US."),
+ ch:bi("Read the channel for ticket context.","Baca channel untuk konteks tiket."),
+ dm:bi("Read the DM for team guidance.","Baca DM untuk arahan tim.")
+};
+function guideFor(id){const base=id.indexOf("ch:")===0?"ch":id.indexOf("dm:")===0?"dm":id;return VG[base]||""}
+function rMain(){const m=$("#main");let h="";
+ switch(true){
+  case S.view=="start":h=startView();break;
+  case S.view=="rules":h=rulesView();break;
+  case S.view=="queue":h=queueView();break;
+  case S.view=="ticket":h=ticketView();break;
+  case S.view=="slack":h=slackView("cs-team");break;
+  case S.view=="hand":h=handView();break;
+  case S.view=="kb":h=kbView();break;
+  case S.view=="tpl":h=tplView();break;
+  case S.view=="slacktpl":h=slacktplView();break;
+  case S.view=="glossary":h=glossaryView();break;
+  case S.view=="escal":h=escalView();break;
+  case S.view=="polite":h=politeView();break;
+  case S.view=="scenarios":h=scenariosView();break;
+  case S.view=="board":h=boardView();break;
+  case S.view=="report":h=reportView();break;
+  case S.view=="how":h=howView();break;
+  case S.view=="cover":h=coverView();break;
+  case S.view=="interview":h=interviewView();break;
+  case S.view=="jobs":h=jobsView();break;
+  case S.view.startsWith("ch:"):h=slackView(S.view.slice(3));break;
+  case S.view.startsWith("dm:"):h=dmView(S.view.slice(3));break;
+  default:h=startView();
+ }
+   m.innerHTML=h;
+   if(S.view==="queue"){const tas=m.querySelectorAll("textarea.scell");for(let i=0;i<tas.length;i++)autosize(tas[i])}
+  }
+function rRight(){$("#right").innerHTML=
+ card(bi("Account info","Info akun"),`Skyline Travel Co.<br><span class="mu">US/UK · ET · USD · Shift 9:00 AM – 5:00 PM ET</span>`)+
+ card(bi("Service tiers","Tier layanan"),`<span class="pill ent">Enterprise Pro</span> ${bi("P1/P2 · first reply 15/30m · dedicated, money/safety or many customers.","P1/P2 · balasan 15/30m · khusus, uang/keselamatan atau banyak pelanggan.")}<br><br><span class="pill st">Starter</span> ${bi("P3/P4 · 4h/1 day · single customer, no wide impact.","P3/P4 · 4 jam/1 hari · satu pelanggan, dampak kecil.")}<br><span class="mu">${bi("See Rules & Scoring + How Remote Work Works.","Lihat Aturan & Skor + Cara Kerja Remote.")}</span>`)+
+ card(bi("Shift stats","Statistik shift"),`${bi("Score","Skor")}: <b>${S.score}</b><br>${bi("Solved","Selesai")}: ${S.solved}<br>${bi("SLA missed","SLA terlewat")}: ${S.miss}`)+
+ card(bi("Legend","Keterangan"),`<span class="star">★</span> = ${bi("must be used in every ticket","wajib dipakai di setiap tiket")}<br><br><span class="kbadge practice">${bi("P","L")}</span> = ${bi("Practice (do it here)","Latihan (kerjakan di sini)")}<br><span class="kbadge template">${bi("T","T")}</span> = ${bi("Template (copy & use)","Template (salin & pakai)")}`)}
+const JOBS=[
+ ["Customer Support Specialist (Remote, UK)","Skyline Travel Co.","United Kingdom · Remote","https://weworkremotely.com/remote-jobs?category=customer-support"],
+ ["Technical Support Engineer (US Remote)","Northwind Cloud","United States · Remote","https://www.linkedin.com/jobs/search/?keywords=technical%20support%20remote"],
+ ["Customer Success Manager (UK/US)","Globex SaaS","UK / US · Remote","https://remote.co/remote-jobs/customer-success/"],
+ ["Support Operations Analyst (US, ET)","Initech","United States · ET","https://www.indeed.com/q/support-remote-jobs"],
+ ["Client Support Associate (UK, GMT)","Umbrella Foods","United Kingdom · GMT","https://remotive.com/remote-jobs/customer-support"],
+ ["Senior Support Engineer (US/UK)","Hooli","US / UK · Remote","https://flexjobs.com/jobs/customer-service"],
+ ["Help Desk Specialist (Remote, US)","Acme Corp","United States · Remote","https://weworkremotely.com/remote-jobs?category=support"],
+ ["Customer Care Advisor (Remote, UK)","Beacon Travel","United Kingdom · Remote","https://www.totaljobs.com/jobs/remote-customer-service"]
+];
+function jobsView(){return card(bi("Live Jobs — UK & US Remote","Lowongan Live — Remote UK & US"),`<p class="mu">${bi("Daftar contoh peran support remote UK/US. Klik sumber untuk cek lowongan terbaru (listing bisa berubah).","Sample UK/US remote support roles. Open the source for the latest listings (they change).")}</p><div class="rg">${JOBS.map(j=>`<article class="cd"><h3>${esc(j[0])}</h3><p class="mu">${esc(j[1])}</p><p>${esc(j[2])}</p><a href="${j[3]}" target="_blank" rel="noopener" style="color:var(--ac)">${esc(j[3].split("/")[2])}</a></article>`).join("")}</div>`)}
+function all(){rTop();rSide();rMain();rRight()}
+
+/* Views */
+function startView(){
+ return card(bi("Start Here","Mulai di sini"),`<p class="mu">${bi("Follow this order for every ticket. Work world = English, guidance = Indonesia.","Ikuti urutan ini untuk setiap tiket. Dunia kerja = English, arahan = Indonesia.")}</p><ol class="wf">${START_STEPS.map(s=>`<li>${esc(p(s))}</li>`).join("")}</ol>`)+
+ card(bi("3 Larangan","3 Larangan"),`<ul>${LARANGAN.map(s=>`<li>${esc(p(s))}</li>`).join("")}</ul>`)+
+ card(bi("Featured ticket","Tiket unggulan"),`<p>${bi("Start with ticket SC-sup-travel-refund in the Ticket Queue.","Mulai dari tiket SC-sup-travel-refund di Ticket Queue.")}</p><button class="btn" data-open="SC-sup-travel-refund">${bi("Open ticket","Buka tiket")}</button>`);
+}
+function rulesView(){
+ return card(bi("Ticket Rules · Skyline Travel Co. Support","Ticket Rules · Skyline Travel Co. Support"),RULES.map(r=>`<details><summary>${p(r.n)}</summary>${art(r.en,r.idn)}</details>`).join(""))+
+ card(bi("7 Golden Rules (card above Ticket View)","7 Golden Rules (kartu di atas Ticket View)"),`<ol>${GOLDEN.map(g=>`<li>${esc(p(g))}</li>`).join("")}</ol>`)+
+ card(bi("Scoring (100)","Skor (100)"),`<div class="tw"><table><tr><th>${bi("Component","Komponen")}</th><th>${bi("Points","Poin")}</th></tr>${SCORING.base.map(x=>`<tr><td>${esc(p(x[0]))}</td><td>${esc(x[1])}</td></tr>`).join("")}</table></div><p class="mu" style="margin-top:8px"><b>${bi("Cut","Potongan")}</b></p><div class="tw"><table><tr><th>${bi("Mistake","Kesalahan")}</th><th>${bi("Points","Poin")}</th></tr>${SCORING.cut.map(x=>`<tr><td>${esc(p(x[0]))}</td><td>${esc(x[1])}</td></tr>`).join("")}</table></div><p class="g" style="margin-top:8px"><b>${bi("Bonus","Bonus")}</b> ${esc(SCORING.bonus)}</p>`)+
+ card(bi("Automatic pushback","Pushback otomatis"),`<ul>${PUSHBACK.map(x=>`<li>${esc(p(x))}</li>`).join("")}</ul>`);
+}
+function slaLeft(t){return t.due-S.sim}
+function slaCell(t){const l=t.due-S.sim,col=l<0?"#c62828":(l<=5?"#e65100":"#2e7d32");const txt=l<0?bi("overdue "+(-l)+"m","lewat "+(-l)+"m"):(l<=5?bi("due ","jatuh tempo ")+l+"m":l+"m");return `<td style="color:${col};font-weight:700">${txt}</td>`}
+function tierCell(t){return `<td><span class="pill ${t.tier=="Enterprise Pro"?"ent":"st"}">${t.tier}</span></td>`}
+const SHEET_COLS=[
+ {k:"id",w:"170px",t:bi("ID","ID")},
+ {k:"tier",w:"130px",t:bi("Tier","Tier")},
+ {k:"pri",w:"60px",t:bi("Pri","Pri")},
+ {k:"sub",w:"300px",t:bi("Subject","Subjek")},
+ {k:"req",w:"160px",t:bi("Requester","Peminta")},
+ {k:"kb",w:"90px",t:"KB"},
+ {k:"sla",w:"110px",t:bi("SLA left","Sisa SLA")},
+ {k:"st",w:"100px",t:bi("Status","Status")}
+];
+const colLetter=i=>String.fromCharCode(65+(i%26))+(i>=26?Math.floor(i/26):"");
+function cellRef(r,c){return colLetter(c)+(r+1)}
+function cellRaw(t,k){if(k=="id")return t.id;if(k=="tier")return t.tier;if(k=="pri")return t.pri;if(k=="sub")return p(t.sub);if(k=="req")return t.req;if(k=="kb")return t.kb;if(k=="sla"){const l=t.due-S.sim;return l<0?bi("overdue "+(-l)+"m","lewat "+(-l)+"m"):(l<=5?bi("due ","tempo ")+l+"m":l+"m")}if(k=="st")return S.sent[t.id]?bi("solved","selesai"):(S.taken[t.id]?bi("open","terbuka"):bi("new","baru"));return ""}
+const NAME_POOL=["James Carter","Emily Johnson","Michael Brown","Sarah Williams","David Miller","Jessica Davis","Robert Wilson","Ashley Moore","William Taylor","Hannah Anderson","Thomas Martin","Olivia Thompson","Charles White","Sophia Harris","Daniel Clark","Grace Lewis","Matthew Walker","Chloe Hall","Henry Allen","Victoria Young","George King","Lucy Wright","Edward Scott","Emma Green","Benjamin Adams","Mia Baker","Samuel Nelson","Isabella Hill","Joseph Campbell","Amelia Mitchell","John Roberts","Charlotte Evans","Andrew Turner","Harper Phillips","Christopher Parker","Evelyn Collins","Ryan Stewart","Abigail Morris","Nathan Reed","Emily Cook","Jack Morgan","Elizabeth Bell","Luke Murphy","Sofia Bailey","Owen Cooper","Avery Richardson","Caleb Cox","Ella Howard","Isaac Ward","Stella Brooks"];
+const SHEET_HEAD=["No","Priority","Customer (US/UK)","Subject","Situation","Evidence","Objective","Risk","Best Action (correct)","Why it works","Track","Industry"];
+const SHEET_W=[5,8,20,30,52,46,40,40,52,46,8,18];
+const SHEET_LONG=[4,5,6,7,8,9];
+function buildSheets(){
+  const list=(window.SIM_SCENARIOS||[]).slice();const sizes=[12,12,12,12,12,11,11,11,11,11];const sheets=[];let i=0;
+  for(let s=0;s<sizes.length;s++){
+    const chunk=list.slice(i,i+sizes[s]);i+=sizes[s];
+    const cnt={};chunk.forEach(x=>cnt[x.industry]=(cnt[x.industry]||0)+1);
+    let dom=chunk[0]?chunk[0].industry:"",best=-1;for(const k in cnt){if(cnt[k]>best){best=cnt[k];dom=k}}
+    const rows=chunk.map((x,ri)=>{const b=x.choices[x.answer];return [ri+1,x.priority,NAME_POOL[(ri+s*3)%NAME_POOL.length],x.title,x.situation,x.evidence,x.objective,x.risk,b.text,b.result,x.track,x.industry]});
+    sheets.push({name:(s+1)+"-"+dom,rows});
+  }
+  return sheets;
+}
+const SHEETS=buildSheets();
+function sheetBlock(tab){
+  const sh=SHEETS[tab];if(!sh)return "";
+  const head=`<tr>${SHEET_HEAD.map((h,c)=>`<th style="width:${SHEET_W[c]*(SHEET_LONG.indexOf(c)>=0?5:3)}px">${esc(h)}</th>`).join("")}</tr>`;
+  const rows=sh.rows.map((row,r)=>{
+    const cells=row.map((val,c)=>{const key=tab+":"+r+":"+c;const edited=(S.sheetEdits&&S.sheetEdits[key]!=null);const v=edited?S.sheetEdits[key]:val;const long=SHEET_LONG.indexOf(c)>=0;const clue=((c===8||c===9)&&!edited)?" clue":"";
+      return `<td>${long?`<textarea class="scell${clue}" rows="2" data-sheet="${tab}" data-row="${r}" data-col="${c}">${esc(v)}</textarea>`:`<input class="scell${clue}" data-sheet="${tab}" data-row="${r}" data-col="${c}" value="${esc(v)}">`}</td>`;
+    }).join("");
+    return `<tr>${cells}</tr>`;
+  }).join("");
+  return `<div class="sheet-wrap" style="margin-bottom:16px"><div class="sheet-title"><b>${bi("Sheet","Sheet")} ${tab+1}</b> — ${esc(sh.name)} <span class="pill">${sh.rows.length} ${bi("cases","kasus")}</span></div><div class="sheet-scroll"><table class="sheet-edit"><thead>${head}</thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function queueView(){
+  const tab=Math.min(Math.max(S.sheetTab||0,0),SHEETS.length-1);S.sheetTab=tab;const sh=SHEETS[tab];
+  const instr=card(bi("Instructions","Instruksi"),
+    `<ol class="wf">`+
+    `<li>${bi("One sheet at a time. Cells in RED are clues you should change; once you edit them they turn normal. Edits save automatically in this browser.","Satu sheet sekaligus. Sel MERAH adalah petunjuk yang harus kamu ganti; setelah diedit warnanya jadi normal. Perubahan tersimpan otomatis di browser ini.")}</li>`+
+    `<li>${bi("Columns: No · Priority · Customer · Subject · Situation · Evidence · Objective · Risk · Best Action (correct) · Why it works · Track · Industry.","Kolom: No · Prioritas · Pelanggan · Subjek · Situasi · Bukti · Tujuan · Risiko · Tindakan Terbaik (benar) · Alasan · Track · Industri.")}</li>`+
+    `<li>${bi("When done, click Next file to move to the next sheet.","Kalau sudah beres, klik Next file untuk ke sheet berikutnya.")}</li>`+
+    `</ol>`+
+    `<div style="margin:10px 0"><button class="btn" data-open-pdf>${bi("Open instructions PDF (new tab)","Buka PDF instruksi (tab baru)")}</button></div>`+
+    `<details><summary><b>KB-212 · ${bi("Airline-canceled flight: voucher vs cash refund","Penerbangan dibatalkan maskapai: voucher vs refund tunai")}</b></summary><div class="kbbox"><pre>${esc(lang=="id"?
+"1. Pelanggan pilih SATU: (A) refund tunai = 100% fare segmen yang dibatalkan, 7–14 hari kerja ke metode bayar asal; (B) voucher 110%, berlaku 12 bulan.\n2. Pilihan harus tertulis; setelah diproses tidak bisa diubah.\n3. Refund tunai masuk batch finance, cut-off 4:00 PM ET.\n4. Segmen valid TIDAK boleh dibatalkan/diubah tanpa izin tertulis (lihat KB-214).":
+"1. Customer chooses ONE: (A) cash refund = 100% of the canceled segment's fare, 7–14 business days to the original payment method; (B) travel voucher worth 110%, valid 12 months.\n2. The choice must be in writing; once processed it cannot be changed.\n3. Cash refunds go into the finance batch, cut-off 4:00 PM ET.\n4. Valid segments must NOT be canceled or changed without written consent (see KB-214).")}</pre></div></details>`);
+  const nav=`<div class="sheet-nav"><button class="opt" data-sheet-prev ${tab===0?"disabled":""}>← ${bi("Prev","Sebelumnya")}</button><span class="pill">${bi("Sheet","Sheet")} ${tab+1} / ${SHEETS.length} · ${esc(sh.name)}</span><span class="sp" style="flex:1"></span><span class="pill cluepill">${bi("red = clue to edit","merah = petunjuk untuk diedit")}</span><button class="btn" data-sheet-next>${tab>=SHEETS.length-1?bi("Finish ✓","Selesai ✓"):bi("Next file →","File berikutnya →")}</button></div>`;
+  return instr+nav+sheetBlock(tab);
+}
+function goldenCard(){return card(bi("7 Golden Rules","7 Golden Rules"),`<ol>${GOLDEN.map(g=>`<li>${esc(p(g))}</li>`).join("")}</ol>`)}
+function replyCheck(id,t){
+ const txt=(S.replyText[id]||"").trim(),low=txt.toLowerCase();
+ const greet=/(hi|hello|dear|thanks|thank you|halo|terima kasih)/i.test(txt);
+ const detail=(/kb-\d/.test(low))||/\d/.test(txt)||/(booking|transaction|refund|voucher|flight)/i.test(txt);
+ const next=/(will|i'll|next|by \d|et|reply|update|kabari|akan|langkah|estimasi)/i.test(txt);
+ const len=txt.length>=40;
+ const mk=(b,l)=>`<span class="${b?"y":"n"}">${b?"✓":"✗"} ${l}</span>`;
+ return {ok:greet&&detail&&next&&len,html:[mk(greet,bi("greet","sapa")),mk(detail,bi("detail","sebut detail")),mk(next,bi("next/ETA","langkah/ETA")),mk(len,bi("min 40","min 40"))].join(" · ")};
+}
+function stepsFor(t){
+ const w=wfOf(t.id);
+ const common=[
+  {tag:"GOAL",goal:bi("Understand the ticket context","Pahami konteks tiket"),do:bi("Read #cs-team and the ticket.","Baca channel #cs-team dan tiket."),write:bi("Subject: "+p(t.sub)+" — write WHO / NEED / DEADLINE (SLA + 4:00 PM ET) / RISK.","Subjek: "+p(t.sub)+" — tulis WHO / NEED / DEADLINE (SLA + 4:00 PM ET) / RISK."),dont:bi("Don't reply before reading Slack.","Jangan balas sebelum baca Slack."),pass:bi("4 lines filled; RISK mentions the return flight.","4 baris terisi; RISK menyebut segmen pulang (return flight)."),done:w.slack,btn:`<button class="opt" data-wf="slack" data-id="${t.id}">${bi("Mark Slack read","Tandai sudah baca Slack")}</button>`},
+  {tag:"DO",goal:bi("Find the policy in the KB","Cari kebijakan di KB"),do:bi("Open "+t.kb+" in Knowledge Base.","Buka "+t.kb+" di Knowledge Base."),write:bi("Copy exact numbers from the KB, never invent.","Salin angka persis dari KB, jangan mengarang."),dont:bi("Never invent numbers outside the KB.","Jangan mengarang angka di luar KB."),pass:bi("Numbers & validity match the KB.","Angka & masa berlaku cocok dengan KB."),done:w.kb,btn:`<button class="opt" data-wf="kb" data-id="${t.id}">${bi("Mark KB read","Tandai sudah baca KB")}</button>`}
+ ];
+ return common;
+}
+function ticketView(){
+ const t=TICKETS.find(x=>x.id===S.sel)||TICKETS[0];S.sel=t.id;const w=wfOf(t.id),rc=replyCheck(t.id,t);
+ const left=`<div class="cd"><label><b>${bi("Ticket","Tiket")}</b> <select id="ticket-select" style="width:100%;padding:8px;margin-top:6px">${TICKETS.map(x=>`<option value="${x.id}" ${x.id===t.id?"selected":""}>${x.id} — ${esc(p(x.sub))}</option>`).join("")}</select></label></div>`+goldenCard()+`<div class="cd"><h3>${t.id} — ${esc(p(t.sub))}</h3><p class="mu">${t.pri} · ${bi("Requester","Peminta")}: ${esc(t.req)} · SLA ${t.sla} min · ${t.kb}</p>`+
+  `<ol class="wf">${stepsFor(t).map((s,i)=>`<li class="${s.done?"done":""}"><span class="tag">${s.tag}</span><b>${esc(p(s.goal))}</b><small><b>DO:</b> ${esc(p(s.do))}<br><b>WRITE:</b> ${esc(p(s.write))}<br><b>DON'T:</b> ${esc(p(s.dont))}<br><b>PASS IF:</b> ${esc(p(s.pass))}</small><div class="act">${s.btn}</div></li>`).join("")}
+  <li><span class="tag">WRITE</span><b>${bi("Choose path (A/B/C)","Pilih jalur (A/B/C)")}</b><small><b>GOAL:</b> ${bi("Decide with evidence.","Putuskan dengan bukti.")}<br><b>PASS IF:</b> ${bi("Path matches the KB.","Jalur cocok dengan KB.")}</small><div class="act">${(t.options||[]).map((o,i)=>`<button class="opt" data-choice="${i}" data-id="${t.id}" style="${w.choice===i?"outline:2px solid var(--ac)":""}">${"ABC"[i]}. ${esc(p(o))}</button>`).join("")}</div></li></ol></div>`;
+ const cust=t.req;
+ let chat=`<div class="chat"><div class="chat-h"><b>${esc(cust)}</b><span class="mu">${t.pri} · ${t.sla}m SLA</span></div><div class="chat-body">${threadHtml(t)}${!S.sent[t.id]?`<div class="msg out" id="reply-preview" ${(S.replyText[t.id]||"").trim()?"":"style=\"display:none\""}><div class="bub">${esc(S.replyText[t.id]||"")}</div></div>`:""}</div>`;
+ chat+=`<div class="chat-chk">${rc.html}</div><div class="chat-composer"><div class="chat-tools"><button class="opt" data-tpl="${t.id}">${bi("Use template","Pakai template")}</button><button class="opt" data-take="${t.id}">${S.taken[t.id]?bi("Taken","Sudah diambil"):bi("Take ticket","Ambil tiket")}</button></div><div class="chat-input"><textarea id="reply" class="reply" placeholder="${bi("Write the English reply to the customer…","Tulis balasan English ke pelanggan…")}">${esc(S.replyText[t.id]||"")}</textarea><button class="btn" id="send" ${canSend(t)?"":"disabled"}>${bi("Send reply","Kirim balasan")}</button></div>${canSend(t)?"":`<span class="mu">${bi("Write a reply (greeting + detail + next step/ETA, min 40) or click Use template.","Tulis balasan (sapa + detail + langkah/ETA, min 40) atau klik Pakai template.")}</span>`}</div>`;
+ chat+=`</div>`;
+ return `<div class="ticket-grid"><div class="tcol">${left}</div><div class="tcol chatcol">${chat}</div></div>`;
+}
+function canSend(t){if(!t)return false;return !!(S.replyText[t.id]||"").trim()}
+const AVCOL=["#1e3a5f","#3a2e1e","#2a3a2a","#3a1e2a","#2a2a3a","#1e3a3a","#3a3a1e"];
+function avColor(name){let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;return AVCOL[h%AVCOL.length]}
+function initials(name){return name.split(/\s+/).map(w=>w[0]||"").slice(0,2).join("").toUpperCase()}
+function slackTime(i){const base=9*60+5+i*7;return String(Math.floor(base/60)%12||12).padStart(2,"0")+":"+String(base%60).padStart(2,"0")+(Math.floor(base/60)<12?" AM":" PM")}
+const TOPIC={ "cs-team":bi("Customer Support · shift 9–5 ET · P1 15m / P2 30m","Customer Support · shift 9–5 ET · P1 15m / P2 30m"),"payment-escalations":bi("Payment incidents · P1 only","Insiden pembayaran · P1 saja"),"finance-updates":bi("Finance batch & 4:00 PM ET cut-off","Batch finance & cut-off 4:00 PM ET"),"kb-updates":bi("Knowledge base changes","Perubahan basis pengetahuan"),"announcements":bi("Company announcements","Pengumuman perusahaan"),"random":bi("Water cooler","Obrolan santai") };
+function slackView(ch){
+  const msgs=SLACK[ch]||[];
+  const body=msgs.length?msgs.map((m,i)=>{
+    const rx=i%3===0?`<span class="rx">👀 2</span>`:(i%3===1?`<span class="rx">✅ 1</span>`:`<span class="rx">🙌 3</span>`);
+    return `<div class="slack-msg"><div class="slack-av" style="background:${avColor(m.w)}">${esc(initials(m.w))}</div><div class="slack-mc"><div class="slack-mh"><b>${esc(m.w)}</b><span class="ts">${slackTime(i)}</span></div><div class="slack-mt">${esc(m.m)}</div><div class="slack-rx">${rx}</div></div></div>`;
+  }).join(""):`<div class="slack-msg"><span class="mu">—</span></div>`;
+  return `<div class="slack"><div class="slack-h"><span class="hash">#</span><div style="min-width:0"><div><b>${esc(ch)}</b> <span class="pill">${msgs.length}</span></div><div class="topic">${esc(p(TOPIC[ch]||""))}</div></div><span class="sp"></span><span class="pill">● ${bi("4 online","4 daring")}</span></div>`+
+   `<div class="slack-body"><div class="slack-day">${bi("Today","Hari ini")}</div>${body}</div>`+
+   `<div class="slack-typing"><b>Sarah</b> ${bi("is typing","sedang menulis")} <span class="dots">···</span></div>`+
+   `<div class="slack-send"><input id="slack-msg" data-ch="${ch}" placeholder="${esc(bi("Message #"+ch,"Tulis ke #"+ch))}"><button class="btn" data-slack-send="${ch}">${bi("Send","Kirim")}</button><button class="opt" data-slack-hook="${ch}" style="margin:0;width:auto;padding:8px 10px">${bi("Send to real Slack","Kirim ke Slack asli")}</button></div></div>`+
+   (ch=="cs-team"?`<button class="btn" data-read="cs-team">${bi("Mark #cs-team read (step 1)","Tandai #cs-team sudah dibaca (langkah 1)")}</button>`:"");
+}
+function dmView(who){
+ const m=DM[who]||[];const t=TEAM[who];
+ return card(tx(t.role),m.map(x=>`<div class="m"><b>${esc(x.w)}</b>${esc(tx(x.m))}</div>`).join(""));
+}
+function handView(){
+ return card(bi("Handoff Note","Catatan Serah Terima"),`<p class="mu">${bi("Use the 6-line template; the reader must not need to ask (KB-502).","Pakai template 6 baris; pembaca tidak perlu bertanya lagi (KB-502).")}</p><pre>${esc(lang=="id"?SLACKTPL[5].idn:SLACKTPL[5].en)}</pre><textarea id="note">${esc(S.note)}</textarea><button class="btn" id="gen">${bi("Generate draft","Buat draf")}</button>`);
+}
+function kbView(){return card(bi("Knowledge Base","Basis Pengetahuan"),KB.map(k=>`<details><summary>${k.id} · ${p(k.t)}</summary>${art(k.en,k.idn)}</details>`).join(""))}
+function tplView(){return card(bi("Customer Reply Templates","Template Balasan Pelanggan"),`<p class="mu">${bi("Copy the English version, read the Indonesian (Artinya).","Salin versi English, baca versi Indonesia (Artinya).")}</p>`+TEMPLATES.map(x=>`<details><summary>${p(x.t)}</summary>${art(x.en,x.idn)}</details>`).join(""))}
+function slacktplView(){return card(bi("Slack & DM Templates","Template Slack & DM"),SLACKTPL.map(x=>`<details><summary>${p(x.t)}</summary>${art(x.en,x.idn)}</details>`).join(""))}
+function glossaryView(){return card(bi("Glossary","Glosarium"),`<div class="tw"><table><tr><th>Term</th><th>${bi("Meaning","Arti")}</th></tr>${GLOSSARY.map(g=>`<tr><td><b>${g[0]}</b></td><td>${esc(p(g[1]))}</td></tr>`).join("")}</table></div>`)}
+function escalView(){return card(bi("Escalation Checklist","Checklist Eskalasi"),`<p class="mu">${bi("Escalate only if (a) no access, (b) many customers, (c) SLA >50% with no solution (KB-401).","Eskalasi hanya jika (a) tidak punya akses, (b) banyak pelanggan, (c) SLA >50% tanpa solusi (KB-401).")}</p><ul>${ESC_CHECK.map(s=>`<li>${esc(p(s))}</li>`).join("")}</ul><pre>${esc(lang=="id"?SLACKTPL[1].idn:SLACKTPL[1].en)}</pre>`)}
+function politeView(){return card(bi("Polite Phrases","Frasa Sopan"),`<div class="tw"><table><tr><th>${bi("Use","Guna")}</th><th>English</th></tr>${POLITE.map(g=>`<tr><td><b>${esc(tx(g[0]))}</b></td><td>${esc(g[1])}</td></tr>`).join("")}</table></div>`)}
+function scenariosView(){
+ const list=window.SIM_SCENARIOS||[];
+ if(!list.length)return card(bi("Scenario Library","Perpustakaan Skenario"),`<p class="mu">${bi("No scenarios loaded.","Belum ada skenario dimuat.")}</p>`);
+ if(S.scen){const s=list.find(x=>x.id===S.scen);if(s)return scenPlay(s);S.scen=null;}
+ const doneN=Object.keys(S.scenDone).length;
+ return card(bi("Scenario Library","Perpustakaan Skenario"),
+  `<p class="mu">${list.length} ${bi("scenarios. Click Play to read the brief and choose A/B/C — each choice is scored.","skenario. Klik Main untuk baca brief dan pilih A/B/C — tiap pilihan dinilai.")}</p>`+
+  `<p class="mu">${bi("Played","Dimainkan")}: ${doneN}/${list.length} · ${bi("Scenario score","Skor skenario")}: <b>${S.scenScore}</b></p>`+
+  `<div class="rg">${list.map(s=>`<article class="cd"><span class="pill">${esc(s.industry||"")}</span> <span class="pill">${esc((s.track||"").toUpperCase())}</span><h3 style="margin-top:8px">${esc(s.title)}</h3><p class="mu">${esc(s.role||"")} · ${esc(s.priority)} · ${s.minutes}m</p><button class="btn" data-scen="${s.id}">${bi("Play","Main")}</button>${S.scenDone[s.id]?` <span class="pill">${bi("score","skor")} ${S.scenDone[s.id].score>0?'+':''}${S.scenDone[s.id].score}</span>`:""}</article>`).join("")}</div>`);
+}
+function scenPlay(s){
+ const done=S.scenDone[s.id],chosen=done?done.choice:null;
+ const head=`<div class="cd"><button class="opt" data-scen-back>${bi("← Back to library","← Kembali ke perpustakaan")}</button> <span class="pill">${esc(s.industry||"")}</span> <span class="pill">${esc((s.track||"").toUpperCase())}</span><h3 style="margin-top:8px">${esc(s.title)}</h3><p class="mu">${esc(s.role||"")} · ${esc(s.priority)} · ${s.minutes} ${bi("min","menit")}</p></div>`;
+ const brief=card(bi("Brief","Brief"),`<p>${esc(s.situation)}</p><details open><summary>${bi("Evidence (what you verified)","Bukti (yang sudah diverifikasi)")}</summary><p>${esc(s.evidence)}</p></details><details open><summary>${bi("Objective","Tujuan")}</summary><p>${esc(s.objective)}</p></details><details><summary>${bi("Risk","Risiko")}</summary><p>${esc(s.risk)}</p></details>`);
+ const choices=`<div class="cd"><h3>${bi("Choose your action (A/B/C)","Pilih tindakan (A/B/C)")}</h3>`+
+  s.choices.map((c,i)=>{const cls=chosen!=null?(i===s.answer?"opt y":(i===chosen?"opt n":"opt")):"opt";
+   return `<button class="${cls}" style="display:block;width:100%;text-align:left;margin:6px 0" data-scen-choice="${i}" data-id="${s.id}" ${chosen!=null?"disabled":""}><b>${"ABC"[i]}.</b> ${esc(c.text)}</button>`+
+    (chosen===i?`<p style="margin:4px 0;color:${c.score>0?'#2e7d32':'#c62828'}"><b>${bi("Result","Hasil")}:</b> ${esc(c.result)} <b>(${c.score>0?'+':''}${c.score})</b></p>`:"")}).join("")+
+  (chosen!=null?`<p class="mu" style="margin-top:8px">${bi("Correct","Jawaban benar")}: <b>${"ABC"[s.answer]}</b> — ${esc(s.choices[s.answer].text)}</p><div style="margin-top:10px"><button class="btn" data-scen-next data-id="${s.id}">${bi("Next scenario →","Skenario berikutnya →")}</button></div>`:"")+
+  `</div>`;
+ return `<div class="ticket-grid"><div class="tcol">${head}${brief}</div><div class="tcol">${choices}</div></div>`;
+}
+function boardView(){return card(bi("Class Board","Papan Kelas"),`<p class="mu">${bi("Class leaderboard (local).","Papan peringkat kelas (lokal).")}</p><div class="tw"><table><tr><th>#</th><th>${bi("Agent","Agen")}</th><th>${bi("Score","Skor")}</th><th>${bi("Solved","Selesai")}</th></tr><tr><td>1</td><td>${bi("You","Kamu")}</td><td><b>${S.score}</b></td><td>${S.solved}</td></tr></table></div>`)}
+function reportView(){return card(bi("My Report Card","Rapor Saya"),`<div class="tw"><table><tr><th>${bi("Metric","Metrik")}</th><th>${bi("Value","Nilai")}</th></tr><tr><td>${bi("Score","Skor")}</td><td>${S.score}</td></tr><tr><td>${bi("Solved","Selesai")}</td><td>${S.solved}</td></tr><tr><td>${bi("SLA missed","SLA terlewat")}</td><td>${S.miss}</td></tr><tr><td>${bi("Tickets sent","Tiket terkirim")}</td><td>${Object.keys(S.sent).length}</td></tr><tr><td>${bi("Scenarios played","Skenario dimainkan")}</td><td>${Object.keys(S.scenDone).length}</td></tr><tr><td>${bi("Scenario score","Skor skenario")}</td><td>${S.scenScore}</td></tr></table></div>`)}
+function howView(){
+ const items=[
+  [bi("Employee vs contractor","Karyawan vs kontraktor"),bi("Employees get a contract and benefits; contractors invoice and handle their own tax.","Karyawan dapat kontrak + benefit; kontraktor kirim invoice dan urus pajak sendiri.")],
+  [bi("How you get paid","Cara dibayar"),bi("Monthly or hourly, bank transfer or Wise/Payoneer, often in USD/GBP. Watch fees.","Bulanan atau per jam, transfer bank atau Wise/Payoneer, sering USD/GBP. Awas biaya.")],
+  [bi("Hours & time zones","Jam & zona waktu"),bi("Teams need a few overlap hours; the rest is async.","Tim butuh beberapa jam overlap; sisanya async.")],
+  [bi("Communication","Komunikasi"),bi("Default to written public channels; post blockers early.","Default ke channel publik tertulis; laporkan blocker awal.")],
+  [bi("How you are judged","Cara dinilai"),bi("By results and reliability, not hours online.","Dari hasil dan konsistensi, bukan lama online.")]
+ ];
+ return card(bi("How Remote Work Works","Cara Kerja Remote"),items.map(i=>`<details><summary>${p(i[0])}</summary><p>${p(i[1])}</p></details>`).join(""));
+}
+function coverView(){return card(bi("Cover Letter Maker","Pembuat Cover Letter"),`<p class="mu">${bi("Fill fields, pick UK/US style, then generate. The name entered is the applicant.","Isi kolom, pilih gaya UK/US, lalu buat. Nama yang diisi dipakai sebagai pelamar.")}</p><div class="rg"><label>${bi("Full name","Nama lengkap")}<input id="cl-name" style="display:block;width:100%;padding:8px;margin-top:4px"></label><label>${bi("Target role","Peran tujuan")}<input id="cl-role" style="display:block;width:100%;padding:8px;margin-top:4px"></label><label>${bi("Company","Perusahaan")}<input id="cl-company" value="Skyline Travel Co." style="display:block;width:100%;padding:8px;margin-top:4px"></label><label>${bi("Country style","Gaya negara")}<select id="cl-country" style="display:block;width:100%;padding:8px;margin-top:4px"><option value="US">United States (US)</option><option value="UK">United Kingdom (UK)</option></select></label><label>${bi("Years experience","Pengalaman (tahun)")}<input id="cl-exp" style="display:block;width:100%;padding:8px;margin-top:4px"></label><label>${bi("Key skills","Keahlian")}<input id="cl-skills" style="display:block;width:100%;padding:8px;margin-top:4px"></label></div><button class="btn" data-cl-gen>${bi("Generate cover letter","Buat cover letter")}</button><h3 style="margin-top:14px">${bi("Cover letter","Cover letter")}</h3><pre id="cl-out">${esc(S.clOut||"")}</pre><button class="btn" data-cl-copy>${bi("Copy","Salin")}</button>`)}
+const IVTPL=[
+ [
+  bi("I'm sorry for the trouble. I've checked [DETAIL] and found [FACT]. I'll [ACTION] by [TIME ET] and keep you updated.","Maaf atas masalahnya. Saya sudah cek [DETAIL] dan menemukan [FAKTA]. Saya akan [TINDAKAN] sebelum [WAKTU ET] dan terus kabari."),
+  bi("Thank you for your patience. I take ownership of this. What is true now: [FACT]. Next I will [ACTION] by [TIME ET].","Terima kasih atas kesabaran. Saya ambil alih. Fakta saat ini: [FAKTA]. Berikutnya saya [TINDAKAN] sebelum [WAKTU ET]."),
+  bi("I understand this is frustrating. I've escalated to [TEAM] with [EVIDENCE]. I'll update you by [TIME ET].","Saya paham ini menjengkelkan. Saya sudah eskalasi ke [TIM] dengan [BUKTI]. Saya kabari sebelum [WAKTU ET]."),
+  bi("Apologies once. I confirmed [DETAIL]. Your [ITEM] is [STATUS]. I'll [ACTION] within [X].","Maaf sekali. Saya konfirmasi [DETAIL]. [ITEM] Anda [STATUS]. Saya [TINDAKAN] dalam [X]."),
+  bi("Thanks for flagging this. I reproduced the issue and applied [FIX]. It's verified; I'll confirm by [TIME ET].","Terima kasih sudah melaporkan. Saya reproduksi dan terapkan [PERBAIKAN]. Sudah diverifikasi; saya konfirmasi sebelum [WAKTU ET]."),
+  bi("I'm on it. I checked [DETAIL] and the cause is [CAUSE]. I'll [ACTION] and revert by [TIME ET].","Saya tangani. Saya cek [DETAIL] dan penyebabnya [PENYEBAB]. Saya [TINDAKAN] dan kabari sebelum [WAKTU ET]."),
+  bi("Sorry for the delay. Plan: [STEP 1] now, [STEP 2] by [TIME ET]. I'll keep you posted.","Maaf atas keterlambatan. Rencana: [LANGKAH 1] sekarang, [LANGKAH 2] sebelum [WAKTU ET]. Saya terus kabari.")
+ ],
+ [
+  bi("I check priority and SLA first. P1 (money/safety or many customers) gets a first reply within 15 min; P2 (one customer blocked, due today) within 30 min.","Saya cek prioritas + SLA dulu. P1 (uang/keselamatan atau banyak pelanggan) dibalas 15 menit; P2 (satu pelanggan terhambat, jatuh tempo hari ini) 30 menit."),
+  bi("P1 first because it affects money/safety or many users. I reply within 15 min, resolve/escalate within 2 hrs, then handle P2.","P1 dulu karena kena uang/keselamatan atau banyak user. Balas 15 menit, selesai/eskalasi 2 jam, lalu P2."),
+  bi("I sort by priority + SLA clock. P1 = 15 min, P2 = 30 min. I take the ticket, read Slack + KB, then reply.","Saya urutkan prioritas + jam SLA. P1 = 15 menit, P2 = 30 menit. Saya ambil tiket, baca Slack + KB, lalu balas."),
+  bi("I never change priority myself. If unsure, I ask Sarah (Team Lead). P1 is always first, P2 same day.","Saya tidak mengubah prioritas sendiri. Kalau ragu, tanya Sarah (Team Lead). P1 selalu dulu, P2 hari itu."),
+  bi("I use the SLA: P1 within 15 min, P2 within 30 min. I pause the clock only when Waiting on Customer.","Saya pakai SLA: P1 15 menit, P2 30 menit. Jam berhenti hanya saat Waiting on Customer."),
+  bi("P1 = critical, many affected, so I escalate fast with data. P2 = one blocked, deadline today, resolve within 4 hrs.","P1 = kritis, banyak terdampak, eskalasi cepat dengan data. P2 = satu terhambat, deadline hari ini, selesai 4 jam."),
+  bi("I triage: P1 now, P2 next, P3 within 4 hrs, P4 within a day. I log an internal note on every status change.","Saya triase: P1 sekarang, P2 berikutnya, P3 4 jam, P4 1 hari. Saya tulis internal note tiap ganti status.")
+ ],
+ [
+  bi("I never guess. I check the KB first, then ask the KB owner (Emily) or escalate with evidence.","Saya tidak menebak. Saya cek KB dulu, lalu tanya pemilik KB (Emily) atau eskalasi dengan bukti."),
+  bi("I search the KB. If it's not there, I escalate per KB-401 with ticket ID, impact, evidence, and a deadline.","Saya cari di KB. Kalau tidak ada, eskalasi sesuai KB-401 dengan ID tiket, dampak, bukti, dan tenggat."),
+  bi("I tell the customer I'm checking and give an ETA. I don't invent numbers or policies.","Saya bilang ke pelanggan sedang dicek dan beri ETA. Saya tidak mengarang angka/kebijakan."),
+  bi("I use the internal note: what I checked, KB ID, next step by [TIME ET]. Then I update the customer.","Saya pakai internal note: yang dicek, KB ID, langkah berikutnya sebelum [WAKTU ET]. Lalu update pelanggan."),
+  bi("I ask Sarah using the Ask Sarah template: situation, checked, plan, what I need.","Saya tanya Sarah pakai template Ask Sarah: situasi, yang dicek, rencana, yang dibutuhkan."),
+  bi("If many customers are affected, I escalate to Priya with transaction IDs and logs. Otherwise I keep researching the KB.","Kalau banyak pelanggan terdampak, eskalasi ke Priya dengan transaction ID + log. Kalau tidak, terus riset KB."),
+  bi("I'm honest: 'Let me confirm the exact policy and get back to you by [TIME ET].' Then I follow up.","Saya jujur: 'Biar saya pastikan kebijakan persisnya dan kabari sebelum [WAKTU ET].' Lalu saya tindak lanjut.")
+ ],
+ [
+  bi("I use the 6-line template: ticket, customer need, what I did, waiting on, next action + deadline, do-not.","Saya pakai template 6 baris: tiket, kebutuhan pelanggan, yang dilakukan, menunggu, langkah + tenggat, jangan."),
+  bi("TICKET: [ID] · [P1/P2] · [status]. Customer need, what I did, waiting on, next + deadline, do-not.","TIKET: [ID] · [P1/P2] · [status]. Kebutuhan, yang dilakukan, menunggu, langkah + tenggat, jangan."),
+  bi("I make it so the next agent needs no questions: facts, KB ID, evidence, next step, deadline.","Saya buat agar agen berikutnya tidak perlu tanya: fakta, KB ID, bukti, langkah, tenggat."),
+  bi("I note the risk: never cancel the return segment without written consent. I include the finance cut-off (4:00 PM ET).","Saya catat risiko: jangan batalkan segmen pulang tanpa izin tertulis. Saya sertakan cut-off finance (4:00 PM ET)."),
+  bi("I keep it short and dated. If anything is open, I fill the handoff before 5:00 PM ET.","Saya singkat dan bertanggal. Kalau ada yang terbuka, saya isi handoff sebelum 5:00 PM ET."),
+  bi("I include what I verified and what's pending, plus who owns the next step.","Saya sertakan yang sudah diverifikasi dan yang tertunda, plus siapa pemilik langkah berikutnya."),
+  bi("Handoff = context the next shift can act on immediately: status, evidence, next action, deadline, warnings.","Handoff = konteks yang bisa langsung ditindak shift berikutnya: status, bukti, langkah, tenggat, peringatan.")
+ ]
+];
+function interviewView(){
+ const qs=[
+  bi("Tell me about a time you handled an angry customer.","Ceritakan saat kamu menangani pelanggan marah."),
+  bi("How do you prioritize P1 vs P2 tickets?","Bagaimana kamu memprioritaskan tiket P1 vs P2?"),
+  bi("What do you do when you don't know the answer?","Apa yang kamu lakukan saat tidak tahu jawabannya?"),
+  bi("Walk me through your handoff note.","Jelaskan alur catatan serah terimamu.")
+ ];
+ const model=[
+  bi("I stayed calm, apologized once, confirmed the facts, took ownership, and gave a clear next step with an ETA. I kept the customer updated until it was resolved.","Saya tetap tenang, minta maaf sekali, konfirmasi fakta, ambil alih, dan beri langkah berikutnya + ETA. Saya terus kabari sampai selesai."),
+  bi("P1 first (money/safety or many customers, first reply within 15 min), then P2 (one customer blocked, deadline today, reply within 30 min). I check priority and SLA before working.","P1 dulu (uang/keselamatan atau banyak pelanggan, balas 15 menit), lalu P2 (satu pelanggan terhambat, deadline hari ini, balas 30 menit). Saya cek prioritas + SLA sebelum kerja."),
+  bi("I never guess. I check the KB, ask the KB owner or escalate with evidence (ticket ID, impact, what I checked), and tell the customer when the next update will come.","Saya tidak menebak. Saya cek KB, tanya pemilik KB atau eskalasi dengan bukti (ID tiket, dampak, yang sudah dicek), dan kabari pelanggan kapan update berikutnya."),
+  bi("I use the 6-line template: ticket, customer need, what I did, waiting on, next action + deadline, and what not to do. The reader should not need to ask questions.","Saya pakai template 6 baris: tiket, kebutuhan pelanggan, yang sudah dilakukan, menunggu, langkah berikutnya + tenggat, dan yang jangan dilakukan. Pembaca tidak perlu bertanya.")
+ ];
+ return card(bi("Interview Practice","Latihan Wawancara"),`<p class="mu">${bi("Answer in English. Use: Situation → Action → Result. Pick a template below to fill your answer, then edit it. Answers are saved.","Jawab dalam English. Pakai: Situation → Action → Result. Pilih template di bawah untuk mengisi jawaban, lalu edit. Jawaban tersimpan.")}</p>`+qs.map((q,i)=>`<div class="cd"><h3>${i+1}. ${p(q)}</h3><textarea class="iv-ans" data-i="${i}" placeholder="${bi("Type your answer in English…","Tulis jawabanmu dalam English…")}">${esc(S.interview[i]||"")}</textarea><details open><summary>${bi("7 answer templates (click Use)","7 template jawaban (klik Pakai)")}</summary>${IVTPL[i].map((tpl,k)=>`<div class="cd"><pre>${esc(tpl[0])}</pre><div class="artinya"><b>Artinya:</b> ${esc(tpl[1])}</div><button class="opt" data-iv="${i}" data-k="${k}">${bi("Use template "+(k+1),"Pakai template "+(k+1))}</button></div>`).join("")}</details></div>`).join(""));
+}
+
+/* ===== Actions ===== */
+const FOLLOW=[
+ "Hi, any update on this? I still need it resolved today.",
+ "Can you confirm the amount and the timeline?",
+ "Thanks — I'm waiting for the next step and an ETA.",
+ "I want the cash refund but I'm keeping my return flight.",
+ "Just checking in, please let me know the status."
+];
+function ensureThread(t){if(!S.thread[t.id])S.thread[t.id]=[{d:"in",t:t.body}];return S.thread[t.id]}
+function threadHtml(t){return ensureThread(t).map(m=>`<div class="msg ${m.d}"><div class="bub">${esc(m.t)}</div></div>`).join("")}
+function autoIncoming(id){const t=TICKETS.find(x=>x.id===id);if(!t)return;ensureThread(t);if(S.thread[id].length>=14)return;const pool=(id=="SC-sup-travel-refund")?["I want the cash refund but I'm keeping my return flight.",...FOLLOW]:FOLLOW;S.thread[id].push({d:"in",t:pool[Math.floor(Math.random()*pool.length)]});save();if(S.view=="ticket"&&S.sel==id){const ae=document.activeElement;if(!(ae&&ae.id=="reply"))rMain()}}
+function sendTicket(){const t=TICKETS.find(x=>x.id===S.sel);if(!t||!canSend(t))return;
+ const w=wfOf(t.id),ok=w.choice===t.answer,wasSent=!!S.sent[t.id];
+ ensureThread(t);S.thread[t.id].push({d:"out",t:(S.replyText[t.id]||"").trim()});
+ S.sent[t.id]=1;S.replyText[t.id]="";
+ if(!wasSent){if(ok){S.solved++;S.score+=t.pri=="P1"?15:10}else{S.score-=5}}
+ const id=t.id;setTimeout(()=>autoIncoming(id),5000);
+ save();all();
+}
+function genCover(){const v=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
+ const name=v("cl-name")||"[Your name]",role=v("cl-role")||"[target role]",company=v("cl-company")||"Skyline Travel Co.",country=v("cl-country")||"US",exp=v("cl-exp")||"[X]",skills=v("cl-skills")||"[key skills]",uk=country=="UK";
+ const greet=`Dear ${company} Hiring Team,`;
+ const open=uk?`I am writing to apply for the ${role} role at ${company}.`:`I'm writing to apply for the ${role} role at ${company}.`;
+ const body=uk?`With ${exp} years of experience in ${skills}, I have built a strong track record of reliable, well-documented support. I am comfortable working remotely across time zones and keep stakeholders updated with clear next steps.`:`With ${exp} years of experience in ${skills}, I've built a strong track record of reliable, well-documented support. I'm comfortable working remotely across time zones and keep stakeholders updated with clear next steps.`;
+ const close=uk?`I would welcome the opportunity to discuss how I can contribute. Thank you for your consideration.`:`I'd welcome the chance to discuss how I can contribute. Thank you for your consideration.`;
+ const sign=uk?`Yours sincerely,\n${name}`:`Best regards,\n${name}`;
+ S.clOut=[greet,"",open,body,"",close,"",sign].join("\n");save();rMain()}
+
+/* ===== Slack delivery (real webhook via /api/slack/post, local fallback) ===== */
+function toast(msg){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";document.body.appendChild(t)}t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400)}
+async function slackPost(text,ch){
+  let delivered=false;
+  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),6000);const r=await fetch("/api/slack/post",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({channel:ch,text}),signal:ctl.signal});clearTimeout(to);if(r.ok){const j=await r.json();delivered=!!j.ok}}catch(e){}
+  return delivered;
+}
+async function slackSend(ch){
+  const inp=document.getElementById("slack-msg");const text=(inp?inp.value:"").trim();if(!text)return;
+  const delivered=await slackPost(text,ch);
+  (SLACK[ch]||(SLACK[ch]=[])).push({w:p(bi("You","Anda")),m:text});
+  if(S.view=="slack"||(S.view=="ch:"+ch))rMain();
+  toast(delivered?bi("Posted to #"+ch+" via Slack webhook","Terkirim ke #"+ch+" via webhook Slack"):bi("Added locally (no Slack backend connected)","Ditambah lokal (backend Slack belum tersambung)"));
+}
+async function slackHook(ch){
+  const inp=document.getElementById("slack-msg");const text=(inp?inp.value:"").trim();
+  const payload=text||("#"+ch+" — "+p(TOPIC[ch]||bi("update","update")));
+  const delivered=await slackPost(payload,ch);
+  toast(delivered?bi("Delivered to real Slack #"+ch,"Terkirim ke Slack asli #"+ch):bi("No Slack backend: set SLACK_WEBHOOK_URL on the Worker (see README).","Belum ada backend Slack: atur SLACK_WEBHOOK_URL di Worker (lihat README)."));
+}
+
+/* ===== Events ===== */
+document.addEventListener("click",e=>{const g=s=>e.target.closest(s);let x;
+ if(x=g("[data-l]")){lang=x.dataset.l;save();all();return}
+ if(x=g("[data-v]")){S.view=x.dataset.v;if(S.view=="ticket"&&!S.sel)S.sel=TICKETS[0].id;save();all();return}
+  if(x=g("[data-iv]")){S.interview[x.dataset.iv]=IVTPL[+x.dataset.iv][+x.dataset.k][0];save();rMain();return}
+  if(x=g("[data-scen]")){S.scen=x.dataset.scen;S.view="scenarios";save();all();return}
+  if(x=g("[data-scen-back]")){S.scen=null;save();all();return}
+  if(x=g("[data-scen-choice]")){const id=x.dataset.id,list=window.SIM_SCENARIOS||[],s=list.find(q=>q.id===id);if(s&&!S.scenDone[id]){const ci=+x.dataset.scenChoice,c=s.choices[ci];S.scenDone[id]={choice:ci,score:c.score};S.scenScore=(S.scenScore||0)+c.score;save();all()}return}
+  if(x=g("[data-scen-next]")){const list=window.SIM_SCENARIOS||[];const i=list.findIndex(q=>q.id===S.scen);S.scen=list[(i+1)%list.length].id;save();all();return}
+  if(x=g("[data-open-pdf]")){window.open("/instructions.pdf","_blank");return}
+  if(x=g("[data-sheet-next]")){S.sheetTab=Math.min((S.sheetTab||0)+1,SHEETS.length-1);save();rMain();return}
+  if(x=g("[data-sheet-prev]")){S.sheetTab=Math.max((S.sheetTab||0)-1,0);save();rMain();return}
+  if(x=g("[data-cell]")){const p2=x.dataset.cell.split(",");S.cell={r:+p2[0],c:+p2[1]};rMain();return}
+  if(x=g("[data-slack-send]")){slackSend(x.dataset.slackSend);return}
+  if(x=g("[data-slack-hook]")){slackHook(x.dataset.slackHook);return}
+  if(x=g("[data-open]")){S.sel=x.dataset.open;S.view="ticket";if(!S.taken[S.sel])S.taken[S.sel]=1;save();all();return}
+ if(x=g("[data-take]")){S.taken[x.dataset.take]=1;save();rMain();return}
+ if(x=g("[data-wf]")){const id=x.dataset.id,k=x.dataset.wf;wfOf(id)[k]=1;if(k=="slack")S.slackRead[id]=1;if(k=="kb")S.kbRead[id]=1;save();rMain();return}
+ if(x=g("[data-read]")){const t=TICKETS[0];wfOf(t.id).slack=1;S.slackRead[t.id]=1;save();rMain();return}
+ if(x=g("[data-choice]")){const id=x.dataset.id;wfOf(id).choice=+x.dataset.choice;save();rMain();return}
+ if(x=g("[data-tpl]")){const tid=x.dataset.tpl,t=TICKETS.find(q=>q.id===tid);if(t){S.replyText[t.id]=templateFor(t);save();rMain()}return}
+ if(g("#send")){sendTicket();return}
+ if(g("#gen")){S.note=handNote();save();rMain();return}
+ if(x=g("[data-cl-gen]")){genCover();return}
+ if(x=g("[data-cl-copy]")){if(navigator.clipboard&&S.clOut){navigator.clipboard.writeText(S.clOut);x.textContent=bi("Tersalin","Copied");setTimeout(()=>x.textContent=bi("Copy","Salin"),1200)}return}
+});
+document.addEventListener("input",e=>{if(e.target.id=="reply"&&S.sel){S.replyText[S.sel]=e.target.value;const k=$("#main .chat-chk");if(k)k.innerHTML=replyCheck(S.sel).html;const pv=$("#reply-preview");if(pv){pv.style.display=e.target.value.trim()?"":"none";const bb=pv.querySelector(".bub");if(bb)bb.textContent=e.target.value}const b=$("#send");if(b)b.disabled=!canSend(TICKETS.find(t=>t.id===S.sel));save()}if(e.target.id=="note"){S.note=e.target.value;save()}if(e.target.classList&&e.target.classList.contains("iv-ans")){S.interview[e.target.dataset.i]=e.target.value;save()}});
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("scell")){autosize(e.target);const k=e.target.dataset.sheet+":"+e.target.dataset.row+":"+e.target.dataset.col;if(!S.sheetEdits)S.sheetEdits={};S.sheetEdits[k]=e.target.value;e.target.classList.remove("clue");save()}});
+document.addEventListener("change",e=>{if(e.target.id=="ticket-select"){S.sel=e.target.value;S.view="ticket";if(!S.taken[S.sel])S.taken[S.sel]=1;save();all()}});
+document.addEventListener("keydown",e=>{if(e.target.id=="slack-msg"&&e.key=="Enter"){e.preventDefault();const ch=e.target.dataset.ch;slackSend(ch)}});
+function templateFor(t){const first=t.req.split(" ")[0];const th=S.thread[t.id]||[];const ongoing=th.some(m=>m.d=="out");
+ if(ongoing){const en="Hi "+first+", thanks for the update. I've noted that and will proceed with the next step by [TIME ET]. I'll confirm as soon as it's done.\nKind regards,\n[Your name]";const idn="Halo "+first+", terima kasih atas kabarnya. Saya sudah mencatat dan akan lanjut dengan langkah berikutnya sebelum [WAKTU ET]. Saya konfirmasi begitu selesai.\nSalam,\n[Nama Anda]";return lang=="id"?idn:en}
+ const map={"SC-sup-travel-refund":0,"SC-sup-dup-charge":1,"SC-sup-callback":2,"SC-sup-no-access":2,"SC-sup-voucher":0};const tpl=TEMPLATES[map[t.id]||0];return (lang=="id"?tpl.idn:tpl.en).replace(/\[Name\]/g,first).replace(/\[Nama\]/g,first)}
+function refundTemplate(t){return `Hi ${t.req.split(" ")[0]},\nThanks for your patience. I've checked booking [BOOKING REF]: your outbound flight on [DATE] was canceled by the airline, and your return flight on [DATE] is still active.\nPer our policy (KB-212) you have two options:\n1) Cash refund for the canceled flight only: [AMOUNT], processed in [X] business days to your [PAYMENT METHOD].\n2) Travel voucher: [AMOUNT], valid for [X] months.\nYour return flight will NOT be changed unless you ask us to.\nPlease reply "1" or "2" by [TIME/DATE] so I can proceed.\nKind regards,\n[Your name]`}
+function handNote(){return `TICKET: ${S.sel} · P2 · open\nCUSTOMER NEED: [need]\nWHAT I DID: read Slack, checked KB-212, sent both options\nWAITING ON: customer choice (1 or 2) before 4:00 PM ET\nNEXT ACTION + DEADLINE: if cash, submit to finance before 4:00 PM ET\nDO NOT: cancel the return segment without the customer's written consent`}
+
+/* clock */
+setInterval(()=>{if(S.sim<1020)S.sim++;const c=$("#clk");if(c)c.textContent=sft()},4000);
+setInterval(()=>{let chg=false;TICKETS.forEach(t=>{if(!S.sent[t.id]&&t.due<S.sim&&!S.overdue[t.id]){S.overdue[t.id]=1;S.miss++;chg=true}});if(chg)save();if(S.view=="queue"&&!(document.activeElement&&document.activeElement.classList.contains("scell")))rMain()},5000);
+setInterval(()=>{const ae=document.activeElement;const th=S.sel?(S.thread[S.sel]||[]):[];const last=th[th.length-1];if(S.view=="ticket"&&S.sel&&last&&last.d=="out"&&!(ae&&ae.id=="reply")&&Math.random()<0.5)autoIncoming(S.sel)},20000);
+
+load();all();
+</script></body></html>

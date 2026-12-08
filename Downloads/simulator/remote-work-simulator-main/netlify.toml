@@ -1,0 +1,23 @@
+# Netlify config — serve the static app from the repo root.
+# No build step (the app is plain HTML/JS + scenarios.js).
+
+[build]
+  command = "echo no-build"
+  publish = "."
+
+# The functions/ folder uses the Cloudflare Workers convention
+# (onRequest). Point Netlify at an empty dir so it does not try to
+# build those as Netlify Functions (which would break the deploy).
+[functions]
+  directory = "netlify/functions"
+
+# Never cache the HTML so the latest version always loads.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"

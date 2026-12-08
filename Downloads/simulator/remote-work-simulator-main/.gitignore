@@ -1,0 +1,11 @@
+# Dependencies (broken local install; Cloudflare installs its own)
+node_modules/
+
+# Wrangler / build output
+.wrangler/
+dist/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db

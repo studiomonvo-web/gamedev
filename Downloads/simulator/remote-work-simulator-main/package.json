@@ -1,0 +1,9 @@
+{
+  "name": "remote-work-simulator",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"process.exit(0)\"",
+    "validate": "node scripts/validate-scenarios.js",
+    "deploy": "wrangler deploy"
+  }
+}
